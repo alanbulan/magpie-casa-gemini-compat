@@ -8,6 +8,7 @@ import { startBridge } from '../lib/bridge.mjs';
 import { gateway, completion } from './helpers.mjs';
 import { makeCredentialResolver } from '../lib/config.mjs';
 import plugin from '../plugin.mjs';
+import { onRequest } from '../gateway.mjs';
 
 test('原厂商桥只监听回环、只接受启用的 Gemini 账户，并传递选中账户', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'casa-bridge-')); t.after(() => rm(dir, { recursive: true, force: true }));
@@ -31,4 +32,11 @@ test('原厂商桥只监听回环、只接受启用的 Gemini 账户，并传递
 test('默认插件不注册第二个供应商，不修改模型路由', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'casa-default-')); t.after(() => rm(dir, { recursive: true, force: true }));
   assert.deepEqual(await plugin({}, { runtimeDir: dir }), {});
+});
+test('网关钩子跳过非 CASA Gemini，连非法运行配置也不会读取', async () => {
+  for (const model of ['casa/gpt-test', 'casa/claude-test', 'other/gemini-test']) {
+    const body = { model, messages: [{ role: 'user', content: '原文' }] }, snapshot = JSON.stringify(body);
+    assert.equal(await onRequest(body, { options: { nativeBridge: true, configPath: '/不存在的配置' } }), undefined);
+    assert.equal(JSON.stringify(body), snapshot);
+  }
 });

@@ -1,0 +1,330 @@
+{
+  "日期": "2026-11-28T11:52:43.613Z",
+  "运行宿主": "MagPie 0.1.4572",
+  "插件版本": "0.2.1",
+  "源码提交": "ef74b9608d023b4f6e43e515a7d60746786c9097",
+  "用例数": 12,
+  "请求数": 24,
+  "通过数": 12,
+  "原生账本对齐": 24,
+  "明细": [
+    {
+      "模型": "gemini-4-neon",
+      "协议": "responses",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "input_tokens": 70,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 29,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 99
+      },
+      "续轮用量": {
+        "input_tokens": 101,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 106
+      }
+    },
+    {
+      "模型": "gemini-4-hydrogen",
+      "协议": "responses",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "input_tokens": 581,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 46,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 627
+      },
+      "续轮用量": {
+        "input_tokens": 1165,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 4,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1169
+      }
+    },
+    {
+      "模型": "gemini-4-hydrogen",
+      "协议": "chat",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "completion_tokens": 47,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 581,
+        "prompt_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 628
+      },
+      "续轮用量": {
+        "completion_tokens": 4,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 1165,
+        "prompt_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 1169
+      }
+    },
+    {
+      "模型": "gemini-4-neon",
+      "协议": "chat",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "completion_tokens": 29,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 70,
+        "prompt_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 99
+      },
+      "续轮用量": {
+        "completion_tokens": 5,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 101,
+        "prompt_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 106
+      }
+    },
+    {
+      "模型": "gemini-4-carbon",
+      "协议": "responses",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "input_tokens": 113,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 32,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 145
+      },
+      "续轮用量": {
+        "input_tokens": 172,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 8,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 180
+      }
+    },
+    {
+      "模型": "gemini-4-neon",
+      "协议": "anthropic",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "input_tokens": 70,
+        "output_tokens": 29,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      },
+      "续轮用量": {
+        "input_tokens": 101,
+        "output_tokens": 5,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "模型": "gemini-4-hydrogen",
+      "协议": "anthropic",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "input_tokens": 581,
+        "output_tokens": 44,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      },
+      "续轮用量": {
+        "input_tokens": 1165,
+        "output_tokens": 4,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "模型": "gemini-4-neon",
+      "协议": "gemini",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "promptTokenCount": 70,
+        "cachedContentTokenCount": 0,
+        "candidatesTokenCount": 29,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 99
+      },
+      "续轮用量": {
+        "promptTokenCount": 101,
+        "cachedContentTokenCount": 0,
+        "candidatesTokenCount": 5,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 106
+      }
+    },
+    {
+      "模型": "gemini-4-hydrogen",
+      "协议": "gemini",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "promptTokenCount": 581,
+        "cachedContentTokenCount": 0,
+        "candidatesTokenCount": 44,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 625
+      },
+      "续轮用量": {
+        "promptTokenCount": 1165,
+        "cachedContentTokenCount": 0,
+        "candidatesTokenCount": 4,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 1169
+      }
+    },
+    {
+      "模型": "gemini-4-carbon",
+      "协议": "chat",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "completion_tokens": 32,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 113,
+        "prompt_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 145
+      },
+      "续轮用量": {
+        "completion_tokens": 8,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 172,
+        "prompt_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 180
+      }
+    },
+    {
+      "模型": "gemini-4-carbon",
+      "协议": "anthropic",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "input_tokens": 113,
+        "output_tokens": 122,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      },
+      "续轮用量": {
+        "input_tokens": 7885,
+        "output_tokens": 8,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "模型": "gemini-4-carbon",
+      "协议": "gemini",
+      "工具闭环": "通过",
+      "响应与原生账本": "2/2 一致",
+      "供应商": "casa",
+      "账户": "gemini",
+      "首轮用量": {
+        "promptTokenCount": 3721,
+        "cachedContentTokenCount": 0,
+        "candidatesTokenCount": 32,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 3753
+      },
+      "续轮用量": {
+        "promptTokenCount": 7885,
+        "cachedContentTokenCount": 0,
+        "candidatesTokenCount": 8,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 7893
+      }
+    }
+  ]
+}
