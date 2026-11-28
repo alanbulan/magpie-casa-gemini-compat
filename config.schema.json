@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sourceProvider", "providerId", "thinking", "heartbeatMs", "maxRequestBytes", "anthropicColdMode", "toolProfiles", "channels", "cache", "sessions"],
+  "properties": {
+    "sourceProvider": { "type": "string" },
+    "providerId": { "type": "string" },
+    "thinking": { "enum": ["drop", "passthrough"] },
+    "heartbeatMs": { "type": "integer", "minimum": 10, "maximum": 60000 },
+    "maxRequestBytes": { "type": "integer", "minimum": 1024 },
+    "anthropicColdMode": { "enum": ["input", "creation"] },
+    "toolProfiles": { "type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["id", "pattern", "action"],
+      "properties": { "id": { "type": "string" }, "pattern": { "type": "string", "maxLength": 2000 }, "flags": { "type": "string" }, "action": { "enum": ["move", "replace"] }, "replacement": { "type": "string" }, "headMessageIndices": { "type": "array", "items": { "type": "integer", "minimum": 0 } } }
+    } },
+    "cache": { "type": "object", "additionalProperties": false, "required": ["usageMode", "lcpThreshold", "hitThreshold", "minK", "maxK", "alpha"], "properties": {
+      "usageMode": { "enum": ["tail", "total"] }, "lcpThreshold": { "type": "number", "minimum": 0, "maximum": 1 }, "hitThreshold": { "type": "number", "minimum": 0, "maximum": 1 }, "minK": { "type": "number", "exclusiveMinimum": 0 }, "maxK": { "type": "number", "exclusiveMinimum": 0 }, "alpha": { "type": "number", "minimum": 0, "maximum": 1 }
+    } },
+    "sessions": { "type": "object", "additionalProperties": false, "required": ["ttlMs", "maxSessions", "maxStateBytes", "maxPending"], "properties": {
+      "ttlMs": { "type": "integer", "minimum": 1000 }, "maxSessions": { "type": "integer", "minimum": 1 }, "maxStateBytes": { "type": "integer", "minimum": 1024 }, "maxPending": { "type": "integer", "minimum": 1 }, "statePath": { "type": "string" }, "channelPolicy": { "enum": ["failover", "consistent_hash"] }
+    } },
+    "channels": { "type": "array", "minItems": 1, "items": {
+      "type": "object", "additionalProperties": false, "required": ["id", "track", "timeoutMs", "trimRetries"],
+      "properties": {
+        "id": { "type": "string" }, "baseURL": { "type": "string" }, "sourceProvider": { "type": "string" }, "keyName": { "type": "string" }, "keyNameByModel": { "type": "array", "items": { "type": "object", "required": ["pattern", "name"], "additionalProperties": false, "properties": { "pattern": { "type": "string" }, "name": { "type": "string" } } } },
+        "model": { "type": "string" }, "track": { "enum": ["sync", "stream"] }, "streamVerified": { "type": "boolean" }, "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 600000 }, "trimRetries": { "type": "integer", "minimum": 0, "maximum": 3 }, "stickyUser": { "type": "boolean" }, "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "bodyRules": { "$ref": "#/definitions/rules" }, "tailTrimRules": { "$ref": "#/definitions/rules" }
+      }
+    } }
+  },
+  "definitions": { "rules": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["pattern"], "properties": { "pattern": { "type": "string", "maxLength": 2000 }, "flags": { "type": "string" }, "replacement": { "type": "string" } } } } }
+}

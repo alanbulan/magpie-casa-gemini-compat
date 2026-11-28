@@ -1,0 +1,16 @@
+node_modules/
+*.tgz
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+*.jsonl
+coverage/
+.private/
+reports-local/
+providers.json
+plugin-auth.json
+plugins.json
+state.json
+

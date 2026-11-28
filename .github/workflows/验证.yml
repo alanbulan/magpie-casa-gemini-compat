@@ -1,0 +1,22 @@
+name: 代码验证
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: 离线测试与插件契约
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v7
+      - name: 准备 Node.js LTS
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: 安装锁定依赖
+        run: npm ci --ignore-scripts --no-fund
+      - name: 全部测试
+        run: npm test
+      - name: 打包清单
+        run: npm pack --dry-run
