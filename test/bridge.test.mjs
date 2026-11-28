@@ -28,6 +28,10 @@ test('原厂商桥只监听回环、只接受启用的 Gemini 账户，并传递
   assert.equal((await resolve(channel, 'gemini-test', 'fixed', context)).key, 'gemini-key-b');
   await assert.rejects(resolve(channel, 'gemini-test', 'fixed', { sourceId: 'casa', key: 'disabled' }));
   assert.equal(await startBridge({ gateway: g, configDir: dir, port }), null);
+  const title = { model: 'casa/gemini-test', input: '请总结一个标题', max_output_tokens: 256, text: { format: { type: 'json_schema', schema: { type: 'object', properties: { title: { type: 'string' } } } } } };
+  const snapshot = JSON.stringify(title);
+  assert.equal(await onRequest(title, { options: { nativeBridge: true, bridgePort: port, magpieConfigDir: dir, runtimeDir: join(dir, 'runtime') } }), undefined);
+  assert.equal(JSON.stringify(title), snapshot);
 });
 test('默认插件不注册第二个供应商，不修改模型路由', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'casa-default-')); t.after(() => rm(dir, { recursive: true, force: true }));

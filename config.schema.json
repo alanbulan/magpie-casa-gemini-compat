@@ -227,6 +227,12 @@
             "minimum": 100,
             "maximum": 600000
           },
+          "defaultMaxOutputTokens": {
+            "description": "仅在客户端没有提供最大输出时补充预算；不覆盖任何显式值。省略此配置则沿用上游默认值。",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1048576
+          },
           "trimRetries": {
             "type": "integer",
             "minimum": 0,
