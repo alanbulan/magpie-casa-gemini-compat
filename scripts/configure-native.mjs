@@ -4,6 +4,7 @@ import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 import { magpieConfigDir } from '../lib/config.mjs';
 import { DEFAULT_PORT } from '../lib/bridge.mjs';
+import { BRIDGE_VERSION } from '../lib/bridge.mjs';
 
 const mode = process.argv[2];
 if (!['enable', 'restore'].includes(mode)) throw new Error('用法：node scripts/configure-native.mjs enable|restore [备份目录]');
@@ -16,6 +17,8 @@ if (!source || !entry) throw new Error('请先保留 CASA 供应商，并通过 
 const endpoint = `http://127.0.0.1:${DEFAULT_PORT}/v1beta`;
 let backupDir;
 if (mode === 'enable') {
+  const health = await fetch(`http://127.0.0.1:${DEFAULT_PORT}/health`, { signal: AbortSignal.timeout(2000) }).then(r => r.json()).catch(() => null);
+  if (!entry.options?.nativeBridge || health?.plugin !== 'magpie-casa-gemini-compat' || health.version !== BRIDGE_VERSION) throw new Error('兼容桥尚未就绪，保持原端点。请先在 MagPie 前端保存 nativeBridge:true、bridgePort:41327，再确认插件加载成功');
   if (source.gemini === endpoint && entry.options?.nativeBridge) { console.log('原 CASA 统计模式已启用，无需重复变更'); process.exit(0); }
   if (!source.chat || !source.keys?.some(k => k.name === 'gemini' && k.key && !k.off)) throw new Error('CASA 缺少 Chat 地址或启用的 gemini 密钥');
   const models = source.models.filter(m => m.startsWith('gemini-'));

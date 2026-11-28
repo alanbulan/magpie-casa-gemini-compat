@@ -37,7 +37,7 @@ CASA 的 Gemini 流式响应可能把工具名称和参数拆成不同调用，�
 - 保留真实推理 token：OpenAI 输出包含推理，Gemini 的 `candidatesTokenCount` 与 `thoughtsTokenCount` 分开，合计不重复。
 - 移除逐 SSE 事件执行的路由中间件。插件页旧版“调用次数”是钩子次数，包含无关请求的空调用，不能作为付费请求数。
 
-离线测试 87 项通过，Bun 额外复核其中 27 项。真实 Neon 合成前缀实验观察到同步输入 12045 → 12061 → 1957，随后流式明确返回 10137 个缓存 token。完整验收与局限见 [统计与正文修复](./docs/统计与正文修复.md)。
+离线测试 88 项通过，Bun 额外复核其中 27 项。真实 Neon 合成前缀实验观察到同步输入 12045 → 12061 → 1957，随后流式明确返回 10137 个缓存 token。完整验收与局限见 [统计与正文修复](./docs/统计与正文修复.md)。
 
 ## 从 GitHub 安装与更新
 
@@ -47,9 +47,9 @@ CASA 的 Gemini 流式响应可能把工具名称和参数拆成不同调用，�
 magpie plugin add github:alanbulan/magpie-casa-gemini-compat
 ```
 
-更新时可以将 GitHub 地址固定到本次提交：`magpie plugin add github:alanbulan/magpie-casa-gemini-compat#提交SHA`。MagPie 会替换同一个包并保留选项；仅重复添加未固定的地址可能沿用 Bun 锁文件中的旧提交，更新后应核对版本与提交号。
+更新时在 MagPie 的“插件 → 已安装”中点击该插件自己的“更新”按钮。使用不带 `#提交SHA` 的 GitHub 地址；本机 0.1.4572 在 CLI 更新后可能保留旧包名映射，固定提交形式会让正在运行的界面找不到包。更新后必须同时核对界面的版本、提交号与加载状态。
 
-安装后执行已安装包里的配置助手。它自动备份，只更改 CASA 的 Gemini 端点和本插件选项，不启动或重启 MagPie：
+安装后先在插件“选项”中保存 `{"nativeBridge":true,"bridgePort":41327,"legacyProvider":false}`，确认插件正常加载，再执行已安装包里的配置助手。它自动备份，只更改 CASA 的 Gemini 端点和本插件选项，不启动或重启 MagPie：
 
 ```sh
 node ~/.config/magpie/plugins/node_modules/magpie-casa-gemini-compat/scripts/configure-native.mjs enable

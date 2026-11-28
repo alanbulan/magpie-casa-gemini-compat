@@ -46,10 +46,10 @@ test('400 裁剪只处理最后一条用户消息的已配置尾块', () => {
   assert.equal(trimTail({ messages: [{ role: 'tool', content: '<codex_goal>x</codex_goal>' }] }, config.channels[0].tailTrimRules), null);
 });
 test('缓存估算采用字节 LCP，限制 k 并避免多轮膨胀', () => {
-  const bytes = 'x'.repeat(10000), cold = calibrate(undefined, bytes, 4000, undefined, 'a', config.cache);
+  const bytes = 'x'.repeat(30000), cold = calibrate(undefined, bytes, 12000, undefined, 'a', config.cache);
   assert.equal(cold.status, 'COLD_START'); assert.equal(cold.k, 0.4);
   let prev = { bytes, k: cold.k, identity: 'a' };
-  for (let i = 0; i < 10; i++) { const current = bytes + 'tail'.repeat(i + 1); const hit = calibrate(prev, current, 200, undefined, 'a', config.cache); assert.equal(hit.status, 'HIT'); assert.equal(hit.k, 0.4); assert.ok(hit.total < 4050); prev = { bytes: current, k: hit.k, identity: 'a' }; }
+  for (let i = 0; i < 10; i++) { const current = bytes + 'tail'.repeat(i + 1); const hit = calibrate(prev, current, 200, undefined, 'a', config.cache); assert.equal(hit.status, 'HIT'); assert.equal(hit.k, 0.4); assert.ok(hit.total < 12050); prev = { bytes: current, k: hit.k, identity: 'a' }; }
   const mutate = calibrate(prev, 'changed'.repeat(1000), 2800, undefined, 'a', config.cache); assert.equal(mutate.status, 'MISS_PREFIX_MUTATED'); assert.equal(mutate.cached, 0);
   assert.equal(calibrate(prev, prev.bytes, 4000, undefined, 'b', config.cache).status, 'COLD_START');
 });
@@ -69,4 +69,12 @@ test('LCP 按 UTF-8 字节计数，诊断片段不泄露正文', () => {
   assert.equal(lcp('中文甲', '中文乙').firstDiffPos, 6);
   const c = calibrate({ bytes: '{"key":"secret"}', k: 1, identity: 'a' }, '{"key":"private"}', 5, undefined, 'a', config.cache);
   assert.equal(JSON.stringify(c.snippets).includes('secret'), false); assert.equal(JSON.stringify(c.snippets).includes('private'), false);
+});
+
+test('短请求的字节误差不能制造缓存命中，原生回报仍可信', () => {
+  const previous = { bytes: 'x'.repeat(500), k: 1, identity: 'a' };
+  const noEvidence = calibrate(previous, previous.bytes + 'tail', 300, undefined, 'a', config.cache);
+  assert.equal(noEvidence.cached, 0); assert.equal(noEvidence.total, 300);
+  const reported = calibrate(previous, previous.bytes, 500, 400, 'a', config.cache);
+  assert.equal(reported.cached, 400); assert.equal(reported.estimated, false);
 });

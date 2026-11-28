@@ -5,8 +5,21 @@
   "heartbeatMs": 8000,
   "maxRequestBytes": 16777216,
   "anthropicColdMode": "input",
-  "cache": { "usageMode": "tail", "lcpThreshold": 0.8, "hitThreshold": 0.9, "minK": 0.02, "maxK": 1.5, "alpha": 0.15 },
-  "sessions": { "ttlMs": 7200000, "maxSessions": 256, "maxStateBytes": 67108864, "maxPending": 256 },
+  "cache": {
+    "usageMode": "tail",
+    "lcpThreshold": 0.8,
+    "hitThreshold": 0.9,
+    "minK": 0.02,
+    "maxK": 1.5,
+    "alpha": 0.15,
+    "minEstimateTokens": 8192
+  },
+  "sessions": {
+    "ttlMs": 7200000,
+    "maxSessions": 256,
+    "maxStateBytes": 67108864,
+    "maxPending": 256
+  },
   "toolProfiles": [],
   "channels": [
     {
@@ -17,10 +30,26 @@
       "timeoutMs": 180000,
       "trimRetries": 1,
       "stickyUser": true,
-      "keyNameByModel": [ { "pattern": "^gemini-", "name": "gemini" } ],
-      "headers": { "user-agent": "codex_cli_rs/0.0.0" },
-      "bodyRules": [ { "pattern": "SinceStartup", "replacement": "Since Startup" } ],
-      "tailTrimRules": [ { "pattern": "\\s*<codex_goal>[^]*?</codex_goal>\\s*$" } ]
+      "keyNameByModel": [
+        {
+          "pattern": "^gemini-",
+          "name": "gemini"
+        }
+      ],
+      "headers": {
+        "user-agent": "codex_cli_rs/0.0.0"
+      },
+      "bodyRules": [
+        {
+          "pattern": "SinceStartup",
+          "replacement": "Since Startup"
+        }
+      ],
+      "tailTrimRules": [
+        {
+          "pattern": "\\s*<codex_goal>[^]*?</codex_goal>\\s*$"
+        }
+      ]
     }
   ]
 }

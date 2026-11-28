@@ -36,10 +36,10 @@ test('Responses 命名空间与客户端工具搜索保持调用、结果和新�
   assert.equal(responseObject('responses', result).output[0].namespace, 'files'); assert.equal(responseObject('responses', result).output[0].name, 'read');
 });
 test('原生缓存计数初始化 k，随后缺少缓存字段仍可继续校准', () => {
-  const cold = calibrate(undefined, 'x'.repeat(10000), 4000, 3000, 'a', config.cache);
+  const cold = calibrate(undefined, 'x'.repeat(30000), 12000, 9000, 'a', config.cache);
   assert.equal(cold.k, 0.4);
-  const next = calibrate({ bytes: 'x'.repeat(10000), k: cold.k, identity: 'a' }, 'x'.repeat(10001), 100, undefined, 'a', config.cache);
-  assert.equal(next.status, 'HIT'); assert.equal(next.total, 4000);
+  const next = calibrate({ bytes: 'x'.repeat(30000), k: cold.k, identity: 'a' }, 'x'.repeat(30001), 100, undefined, 'a', config.cache);
+  assert.equal(next.status, 'HIT'); assert.equal(next.total, 12000);
 });
 test('负数、非整数、无穷或超过总量的缓存用量明确失败', () => {
   for (const [raw, cached] of [[-1, undefined], [1.2, undefined], [Infinity, undefined], [100, -2], [100, 101], [100, NaN]]) assert.throws(() => calibrate(undefined, 'body', raw, cached, 'a', config.cache), /用量无效/);

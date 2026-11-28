@@ -59,7 +59,13 @@ await Promise.all(models.map(async model => {
         c = completed.output.find(i => i.type === 'function_call');
         next.input.push(...completed.output, { type: 'function_call_output', call_id: c.call_id, output: '工具回传成功' });
       } else if (protocol === 'chat') {
-        const call = events.flatMap(e => e.choices ?? []).flatMap(e => e.delta?.tool_calls ?? [])[0];
+        const chunks = events.flatMap(e => e.choices ?? []).flatMap(e => e.delta?.tool_calls ?? []);
+        const call = { id: '', type: 'function', function: { name: '', arguments: '' } };
+        for (const chunk of chunks.filter(t => (t.index ?? 0) === 0)) {
+          if (chunk.id) call.id = chunk.id;
+          call.function.name += chunk.function?.name ?? '';
+          call.function.arguments += chunk.function?.arguments ?? '';
+        }
         c = { name: call.function.name, arguments: call.function.arguments };
         next.messages.push({ role: 'assistant', content: null, tool_calls: [call] }, { role: 'tool', tool_call_id: call.id, content: '工具回传成功' });
       } else if (protocol === 'anthropic') {
