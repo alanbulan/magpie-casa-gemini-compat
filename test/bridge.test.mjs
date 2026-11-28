@@ -5,6 +5,7 @@ import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { startBridge } from '../lib/bridge.mjs';
+import { magpieModelAlias } from '../lib/magpie-models.mjs';
 import { gateway, completion } from './helpers.mjs';
 import { makeCredentialResolver } from '../lib/config.mjs';
 import plugin from '../plugin.mjs';
@@ -43,4 +44,45 @@ test('网关钩子跳过非 CASA Gemini，连非法运行配置也不会读取',
     assert.equal(await onRequest(body, { options: { nativeBridge: true, configPath: '/不存在的配置' } }), undefined);
     assert.equal(JSON.stringify(body), snapshot);
   }
+});
+
+test('宿主档位别名仅匹配已配置 Gemini 基础模型，完整配置名优先', () => {
+  const models = ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-neon-high', 'gpt-6-astra'];
+  for (const effort of ['minimal', 'low', 'medium', 'high', 'xhigh', 'XHIGH']) {
+    assert.deepEqual(magpieModelAlias(`gemini-4-carbon-${effort}`, models), { transportModel: `gemini-4-carbon-${effort}`, model: 'gemini-4-carbon', effort: effort.toLowerCase() });
+  }
+  for (const model of ['gemini-4-carbon', 'gemini-4-neon-high', 'gemini-unknown-high', 'gemini-4-carbon-max', 'gemini-4-carbon-none', 'gemini-4-carbon-high-preview', 'gpt-6-astra-high', 'other/gemini-4-carbon-high']) assert.equal(magpieModelAlias(model, models), undefined);
+  assert.equal(magpieModelAlias('gemini-4-carbon-high'), undefined);
+});
+
+test('回环桥还原模型且保留显式档位、禁用与预算，冷/热请求字节一致', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'casa-model-')); t.after(() => rm(dir, { recursive: true, force: true }));
+  await writeFile(join(dir, 'providers.json'), JSON.stringify({ providers: [{ id: 'casa', models: ['gemini-4-carbon', 'gemini-4-neon'], keys: [{ name: 'gemini', key: 'test-key' }] }] }));
+  const temp = createServer(); await new Promise(resolve => temp.listen(0, '127.0.0.1', resolve)); const port = temp.address().port; await new Promise(resolve => temp.close(resolve));
+  const sent = [], logs = []; let fail = false;
+  const g = await gateway(async (_url, init) => { sent.push(init.body); return fail ? Response.json({ error: '拒绝' }, { status: 404 }) : Response.json(completion(undefined, false)); }, {}, x => logs.push(x));
+  const server = await startBridge({ gateway: g, configDir: dir, port }); t.after(() => new Promise(resolve => { server.closeAllConnections(); server.close(resolve); }));
+  const send = async (model, thinkingConfig, extra = {}, stream = false) => {
+    const body = { contents: [{ role: 'user', parts: [{ text: '合成请求' }] }], generationConfig: { maxOutputTokens: 64000, ...(thinkingConfig ? { thinkingConfig } : {}) }, ...extra };
+    const r = await fetch(`http://127.0.0.1:${port}/v1beta/models/${model}:${stream ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, { method: 'POST', headers: { 'x-goog-api-key': 'test-key' }, body: JSON.stringify(body) });
+    const text = await r.text(); return { status: r.status, text, sent: JSON.parse(sent.at(-1)) };
+  };
+  let r = await send('gemini-4-carbon-high');
+  assert.equal(r.status, 200); assert.equal(r.sent.model, 'gemini-4-carbon'); assert.equal(r.sent.reasoning_effort, 'high'); assert.equal(r.sent.max_tokens, 64000);
+  assert.equal(JSON.parse(r.text).modelVersion, 'gemini-4-carbon');
+  assert.equal(logs.at(-1).transport_model, 'gemini-4-carbon-high'); assert.equal(logs.at(-1).upstream_model, 'gemini-4-carbon');
+  const bytes = sent.at(-1);
+  await send('gemini-4-carbon', { thinkingLevel: 'high' }); assert.equal(sent.at(-1), bytes);
+  r = await send('gemini-4-neon-xhigh', { thinkingLevel: 'XHIGH' }, {}, true);
+  assert.equal(r.status, 200); assert.equal(r.sent.reasoning_effort, 'xhigh'); assert.ok(r.text.includes('data:'));
+  for (const effort of ['low', 'none', 'max']) {
+    r = await send('gemini-4-neon-xhigh', { thinkingLevel: effort }); assert.equal(r.sent.reasoning_effort, effort);
+  }
+  r = await send('gemini-4-neon-xhigh', { thinkingBudget: 1024 }); assert.equal(r.sent.reasoning_effort, 'low');
+  r = await send('gemini-4-neon-xhigh', { thinkingBudget: -1 }); assert.equal(r.sent.reasoning_effort, undefined);
+  r = await send('gemini-unknown-high'); assert.equal(r.sent.model, 'gemini-unknown-high'); assert.equal(r.sent.reasoning_effort, undefined);
+  r = await send('gemini-4-carbon-high', undefined, { model: 'gemini-4-neon' }); assert.equal(r.sent.model, 'gemini-4-neon'); assert.equal(r.sent.reasoning_effort, undefined);
+  fail = true; r = await send('gemini-4-carbon-high'); assert.equal(r.status, 404);
+  assert.equal(logs.at(-1).model, 'gemini-4-carbon'); assert.equal(logs.at(-1).transport_model, 'gemini-4-carbon-high'); assert.equal(logs.at(-1).trace[0].parameters.upstream_model, 'gemini-4-carbon');
+  assert.equal(JSON.stringify(logs).includes('test-key'), false); assert.equal(JSON.stringify(logs).includes('合成请求'), false);
 });

@@ -11,6 +11,8 @@ import { frames } from '../test/helpers.mjs';
 
 const model = process.env.CASA_AUDIT_MODEL ?? 'gemini-4-neon';
 if (!model.startsWith('gemini-')) throw Error('只允许 Gemini 模型');
+const effort = process.env.CASA_AUDIT_EFFORT ?? 'low';
+if (!['low', 'medium', 'high', 'xhigh', 'max'].includes(effort)) throw Error('推理档位无效');
 const root = `${process.env.XDG_CONFIG_HOME ?? `${homedir()}/.config`}/magpie`;
 const dir = process.env.CASA_REPORT_DIR ?? `${homedir()}/Documents/Mac配置资料/2026-11-28-MagPie工具调用兼容/Claude工具Schema复测`;
 await mkdir(dir, { recursive: true, mode: 0o700 });
@@ -53,7 +55,7 @@ const report = { 时间: new Date().toISOString(), 插件版本: JSON.parse(awai
 for (const stream of [false, true]) {
   const started = Date.now();
   try {
-    const body = { model: `casa/${model}`, stream, max_tokens: 2048, tools, tool_choice: { type: 'tool', name: 'Read' }, thinking: { type: 'adaptive' }, output_config: { effort: 'low' }, messages: [{ role: 'user', content: '这是工具协议测试。只调用 Read 一次，file_path 必须是 /tmp/magpie-schema-audit.txt。收到结果后只回复 SCHEMA_TOOL_OK。' }] };
+    const body = { model: `casa/${model}`, stream, max_tokens: 2048, tools, tool_choice: { type: 'tool', name: 'Read' }, thinking: { type: 'adaptive' }, output_config: { effort }, messages: [{ role: 'user', content: '这是工具协议测试。只调用 Read 一次，file_path 必须是 /tmp/magpie-schema-audit.txt。收到结果后只回复 SCHEMA_TOOL_OK。' }] };
     const first = await send(body), raw = await first.text(); assert.equal(first.status, 200);
     const one = parseAnthropic(raw, stream), use = one.content.find(c => c.type === 'tool_use');
     assert.equal(one.stop_reason, 'tool_use'); assert.equal(use?.name, 'Read'); assert.equal(use.input.file_path, '/tmp/magpie-schema-audit.txt');
