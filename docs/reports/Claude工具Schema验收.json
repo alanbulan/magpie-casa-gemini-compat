@@ -1,0 +1,134 @@
+{
+  "核验日期": "2026-11-28",
+  "插件版本": "0.2.5",
+  "运行代码提交": "16d6b2c",
+  "宿主版本": "0.1.4572",
+  "原始问题": "本地 draft-07 验证器拒绝合法 2020-12 工具定义，请求未进入上游推理",
+  "定义总数": 48,
+  "草案分布": {
+    "https://json-schema.org/draft/2020-12/schema": 20,
+    "http://json-schema.org/draft-07/schema#": 27,
+    "未声明（draft-07）": 1
+  },
+  "离线测试": {
+    "Node": 124,
+    "Bun重点": 32
+  },
+  "候选代码真实验收": [
+    {
+      "模式": "JSON",
+      "结果": "通过",
+      "工具名": "Read",
+      "参数": {
+        "file_path": "/tmp/magpie-schema-audit.txt"
+      },
+      "工具回传": "SCHEMA_TOOL_OK",
+      "首轮用量": {
+        "input_tokens": 37919,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 138,
+        "magpie_cache_unknown": true
+      },
+      "续轮用量": {
+        "input_tokens": 37814,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 9,
+        "magpie_cache_unknown": true
+      },
+      "毫秒": 11850
+    },
+    {
+      "模式": "SSE",
+      "结果": "通过",
+      "工具名": "Read",
+      "参数": {
+        "file_path": "/tmp/magpie-schema-audit.txt"
+      },
+      "工具回传": "SCHEMA_TOOL_OK",
+      "首轮用量": {
+        "input_tokens": 37902,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 265,
+        "magpie_cache_unknown": true
+      },
+      "续轮用量": {
+        "input_tokens": 2998,
+        "cache_read_input_tokens": 34969,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 56
+      },
+      "毫秒": 7221
+    }
+  ],
+  "GitHub更新后本机MagPie验收": [
+    {
+      "模式": "JSON",
+      "结果": "通过",
+      "工具名": "Read",
+      "参数": {
+        "file_path": "/tmp/magpie-schema-audit.txt"
+      },
+      "工具回传": "SCHEMA_TOOL_OK",
+      "首轮用量": {
+        "input_tokens": 37813,
+        "output_tokens": 108,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      },
+      "续轮用量": {
+        "input_tokens": 2246,
+        "output_tokens": 114,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      },
+      "毫秒": 6339
+    },
+    {
+      "模式": "SSE",
+      "结果": "通过",
+      "工具名": "Read",
+      "参数": {
+        "file_path": "/tmp/magpie-schema-audit.txt"
+      },
+      "工具回传": "SCHEMA_TOOL_OK",
+      "首轮用量": {
+        "input_tokens": 37764,
+        "output_tokens": 95,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      },
+      "续轮用量": {
+        "input_tokens": 2246,
+        "output_tokens": 192,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      },
+      "毫秒": 5068
+    }
+  ],
+  "安装文件核对": {
+    "文件数": 19,
+    "差异": 0
+  },
+  "用量账本": {
+    "供应商": "casa",
+    "模型": "gemini-4-neon",
+    "请求数": 4,
+    "状态": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "推理档位": "low"
+  },
+  "边界": [
+    "复用失败请求工具定义，正文与工具结果为合成数据。",
+    "没有执行 Read 或其他工具，没有重放项目任务。",
+    "缓存统计不能证明厂商账单折扣。",
+    "Codex 自动标题未触发的问题未宣称修复。"
+  ]
+}
