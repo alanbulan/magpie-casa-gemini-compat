@@ -1,6 +1,6 @@
 {
   "name": "magpie-casa-gemini-compat",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "仅面向 CASA Gemini 系列的 MagPie 全协议工具调用与前缀缓存兼容插件",
   "type": "module",
   "main": "./plugin.mjs",
@@ -12,19 +12,52 @@
     "smoke": "node scripts/smoke-magpie.mjs",
     "check:plugin": "node --test test/plugin.test.mjs"
   },
-  "engines": { "node": ">=24" },
-  "dependencies": { "ajv": "8.20.0" },
-  "repository": { "type": "git", "url": "git+https://github.com/alanbulan/magpie-casa-gemini-compat.git" },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alanbulan/magpie-casa-gemini-compat.git"
+  },
   "homepage": "https://github.com/alanbulan/magpie-casa-gemini-compat#readme",
-  "bugs": { "url": "https://github.com/alanbulan/magpie-casa-gemini-compat/issues" },
-  "files": ["plugin.mjs", "route.middleware.js", "server.mjs", "lib/", "scripts/", "test/", "config.json", "config.schema.json", "assets/", "docs/", "README.md", "LICENSE"],
-  "keywords": ["magpie-plugin", "magpie-middleware", "opencode", "opencode-plugin", "gemini", "casa", "prefix-cache"],
+  "bugs": {
+    "url": "https://github.com/alanbulan/magpie-casa-gemini-compat/issues"
+  },
+  "files": [
+    "plugin.mjs",
+    "route.middleware.js",
+    "server.mjs",
+    "lib/",
+    "scripts/",
+    "test/",
+    "config.json",
+    "config.schema.json",
+    "assets/",
+    "docs/",
+    "README.md",
+    "LICENSE",
+    "gateway.mjs"
+  ],
+  "keywords": [
+    "magpie-plugin",
+    "magpie-middleware",
+    "opencode",
+    "opencode-plugin",
+    "gemini",
+    "casa",
+    "prefix-cache"
+  ],
   "magpie": {
     "name": "CASA Gemini 全协议工具与前缀缓存兼容",
     "icon": "https://raw.githubusercontent.com/alanbulan/magpie-casa-gemini-compat/main/assets/casa-logo.jpg",
-    "summary": { "zh": "仅适配 CASA 的 Gemini 系列，修复工具名与参数拆分，支持四种入口协议、同步整包、心跳与前缀缓存用量校准。" },
-    "middleware": "./route.middleware.js",
-    "maxConcurrency": 4
+    "summary": {
+      "zh": "仅适配 CASA Gemini：保留原供应商统计，修复工具流、推理混入正文和用量字段，提供四协议与前缀缓存诊断。"
+    },
+    "maxConcurrency": 4,
+    "hooks": "./gateway.mjs"
   },
   "license": "MIT"
 }

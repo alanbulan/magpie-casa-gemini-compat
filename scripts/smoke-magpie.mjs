@@ -1,17 +1,38 @@
 // 直接调用插件入口与 fetch 闭包，不注册、不安装、不修改任何 MagPie 配置。
-import { writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import assert from 'node:assert/strict';
 import plugin from '../plugin.mjs';
 import { requestBody, makeRequest, frames } from '../test/helpers.mjs';
 
 const dir = process.env.CASA_REPORT_DIR ?? `${homedir()}/Documents/Mac配置资料/2026-11-28-MagPie工具调用兼容`;
-const hooks = await plugin({}, { runtimeDir: `${dir}/独立验收运行数据` });
-const cfg = {}; await hooks.config(cfg);
-const loader = await hooks.auth.loader();
+const native = process.env.CASA_SMOKE_GATEWAY === '1';
+let loader;
+if (native) {
+  const root = `${process.env.XDG_CONFIG_HOME ?? `${homedir()}/.config`}/magpie`;
+  const settings = JSON.parse(await readFile(`${root}/settings.json`, 'utf8'));
+  const gw = JSON.parse(await readFile(`${root}/gateway.json`, 'utf8'));
+  const origin = gw.addr.startsWith('http') ? gw.addr : `http://${gw.addr}`;
+  if (!['127.0.0.1', 'localhost'].includes(new URL(origin).hostname)) throw new Error('宿主验收只连接本机已有 MagPie');
+  loader = { fetch: async (url, init) => {
+    const requestURL = new URL(url); requestURL.host = new URL(origin).host;
+    if (requestURL.pathname.includes('/models/')) requestURL.pathname = requestURL.pathname.replace('/models/', '/models/casa/');
+    const headers = new Headers(init.headers); headers.set('authorization', `Bearer ${settings.lanKey}`); headers.set('user-agent', 'casa-gemini-audit/0.2.0');
+    const body = JSON.parse(init.body); if (body.model) body.model = `casa/${body.model}`;
+    return fetch(requestURL, { ...init, headers, body: JSON.stringify(body) });
+  } };
+} else {
+  const hooks = await plugin({}, { legacyProvider: true, runtimeDir: `${dir}/独立验收运行数据` });
+  const cfg = {}; await hooks.config(cfg); loader = await hooks.auth.loader();
+}
 const models = process.env.CASA_SMOKE_MODELS?.split(',') ?? ['gemini-4-carbon', 'gemini-4-hydrogen', 'gemini-4-neon'];
 if (models.some(m => !m.startsWith('gemini-'))) throw new Error('真实验收只允许 Gemini 系列');
 const results = [];
+function measured(events, protocol) {
+  if (protocol === 'responses') return events.find(e => e.type === 'response.completed')?.response.usage;
+  if (protocol === 'gemini') return events.findLast(e => e.usageMetadata)?.usageMetadata;
+  return events.findLast(e => e.usage)?.usage;
+}
 await Promise.all(models.map(async model => {
   for (const protocol of ['responses', 'chat', 'anthropic', 'gemini']) {
     const started = Date.now();
@@ -56,11 +77,11 @@ await Promise.all(models.map(async model => {
       const secondText = await second.text();
       assert.equal(second.status, 200); assert.equal(frames(secondText).some(e => e.type === 'error' || e.error), false);
       assert.ok(secondText.includes('工具回传成功'));
-      const entry = { 模型: model, 协议: protocol, 结果: '通过', 工具名: c.name, 完整参数: JSON.parse(c.arguments), 工具回传: '通过', 毫秒: Date.now() - started, 说明: '插件闭包真实上游验收；未安装到 MagPie' };
+      const entry = { 模型: model, 协议: protocol, 结果: '通过', 工具名: c.name, 完整参数: JSON.parse(c.arguments), 工具回传: '通过', 毫秒: Date.now() - started, 首轮用量: measured(events, protocol), 续轮用量: measured(frames(secondText), protocol), 说明: native ? '本机 MagPie 原 CASA 路由真实验收' : '插件闭包真实上游验收' };
       results.push(entry); console.log(JSON.stringify(entry));
     } catch (error) { const entry = { 模型: model, 协议: protocol, 结果: '失败', 错误: error.message, 毫秒: Date.now() - started }; results.push(entry); console.log(JSON.stringify(entry)); }
   }
 }));
 await mkdir(dir, { recursive: true });
-await writeFile(`${dir}/全协议真实工具验收.json`, JSON.stringify({ 日期: new Date().toISOString(), 未安装: true, 明细: results }, null, 2));
+await writeFile(`${dir}/全协议真实工具验收.json`, JSON.stringify({ 日期: new Date().toISOString(), 宿主验收: native, 明细: results }, null, 2));
 if (results.some(r => r.结果 !== '通过')) process.exitCode = 1;

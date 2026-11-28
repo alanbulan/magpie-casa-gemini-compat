@@ -1,23 +1,15 @@
-import { appendFile, mkdir } from 'node:fs/promises';
-import { loadConfig, magpieConfigDir, makeCredentialResolver, sourceProvider } from './lib/config.mjs';
-import { Gateway } from './lib/engine.mjs';
+import { runtime } from './lib/runtime.mjs';
+import { sourceProvider } from './lib/config.mjs';
 
 const protocols = { responses: '@ai-sdk/openai', chat: '@ai-sdk/openai-compatible', anthropic: '@ai-sdk/anthropic', gemini: '@ai-sdk/google' };
 
 export default async function CasaToolCompat(_input, options = {}) {
-  const configuration = await loadConfig(options.configPath ?? new URL('./config.json', import.meta.url));
-  const sourceId = options.sourceProvider ?? configuration.sourceProvider;
+  const { gateway, config: configuration, configDir } = await runtime(options);
+  // 原供应商模式不注册第二个厂商。旧入口仅供显式回滚或独立协议验收。
+  if (!options.legacyProvider) return {};
+  const sourceId = configuration.sourceProvider;
   const providerId = options.providerId ?? configuration.providerId;
-  configuration.sourceProvider = sourceId;
-  for (const channel of configuration.channels) if (!channel.sourceProvider || channel.sourceProvider === 'casa') channel.sourceProvider = sourceId;
-  const configDir = options.magpieConfigDir ?? magpieConfigDir();
   const source = await sourceProvider(sourceId, configDir);
-  const logDir = options.runtimeDir ?? `${configDir}/plugin-work/${providerId}`;
-  await mkdir(logDir, { recursive: true, mode: 0o700 });
-  const gateway = await new Gateway({ config: configuration, credentialResolver: makeCredentialResolver(configDir), logger: entry => {
-    // 日志仅含哈希、计数和脱敏片段；日志失败不影响工具调用。
-    appendFile(`${logDir}/diagnostics.jsonl`, `${JSON.stringify({ time: new Date().toISOString(), ...entry })}\n`, { mode: 0o600 }).catch(() => {});
-  } }).init();
   const models = {};
   for (const model of source.models ?? []) {
     if (!model.startsWith('gemini-')) continue;

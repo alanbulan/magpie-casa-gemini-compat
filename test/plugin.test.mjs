@@ -14,7 +14,7 @@ async function fixture(t) {
   const providers = { providers: [{ id: 'casa', models: ['gemini-test', 'gpt-test', 'claude-test'], chat: 'https://example.invalid/v1', contexts: { 'gemini-test': 123456 }, keys: [{ name: 'gemini', key: '仅供离线测试的密钥甲' }, { name: 'gemini', key: '仅供离线测试的密钥乙' }, { name: 'other', key: '其他模型测试密钥' }] }] };
   await mkdir(join(dir, 'config'));
   await writeFile(join(dir, 'config/providers.json'), JSON.stringify(providers));
-  return { dir, options: { magpieConfigDir: join(dir, 'config'), runtimeDir: join(dir, 'runtime') }, providers };
+  return { dir, options: { legacyProvider: true, magpieConfigDir: join(dir, 'config'), runtimeDir: join(dir, 'runtime') }, providers };
 }
 test('MagPie 入口只导出一个异步插件函数，配置与鉴权钩子符合宿主契约', async t => {
   assert.deepEqual(Object.keys(entry), ['default']);
@@ -77,7 +77,7 @@ test('中间件不导入 Node、依赖包或网络 API，可独立交给 moejs �
   const code = await readFile(new URL('../route.middleware.js', import.meta.url), 'utf8');
   assert.equal(/\b(?:import|require|fetch|setTimeout|setInterval|process|Buffer)\b/.test(code), false);
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-  assert.equal(pkg.main, './plugin.mjs'); assert.equal(pkg.magpie.middleware, './route.middleware.js');
+  assert.equal(pkg.main, './plugin.mjs'); assert.equal(pkg.magpie.middleware, undefined); assert.equal(pkg.magpie.hooks, './gateway.mjs');
   assert.equal(pkg.magpie.options, undefined);
   assert.ok(Buffer.byteLength(pkg.magpie.name) <= 80); assert.ok(Buffer.byteLength(pkg.magpie.summary.zh) <= 300);
   assert.ok((await readFile(new URL('../assets/casa-logo.jpg', import.meta.url))).byteLength < 1_000_000);
