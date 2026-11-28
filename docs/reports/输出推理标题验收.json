@@ -1,0 +1,559 @@
+{
+  "日期": "2026-11-28",
+  "插件版本": "0.2.4",
+  "运行代码提交": "f763670",
+  "安装方式": "MagPie 已安装插件界面，从 GitHub 点击更新",
+  "离线测试": {
+    "Node": 105,
+    "Bun宿主重点复核": 29
+  },
+  "直连预算对照": [
+    {
+      "case": "omitted",
+      "max_tokens": null,
+      "status": 200,
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 8416,
+        "completion_tokens": 8178,
+        "total_tokens": 16594
+      },
+      "output_chars": 28861,
+      "line_count": 407,
+      "has_end": false,
+      "last_line": "0407 The quick brown fox jumps over",
+      "ms": 28183
+    },
+    {
+      "case": "explicit-32768",
+      "max_tokens": 32768,
+      "status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 8341,
+        "completion_tokens": 23111,
+        "total_tokens": 31452
+      },
+      "output_chars": 85211,
+      "line_count": 1201,
+      "has_end": true,
+      "last_line": "END_OF_1200",
+      "ms": 98903
+    }
+  ],
+  "四协议标题": [
+    {
+      "用例": "Responses标题",
+      "模型": "gemini-4-neon",
+      "结果": "通过",
+      "请求强度": "low",
+      "结束状态": "response.completed",
+      "回答": {
+        "description": "通过 Web 技术构建沉浸式深海动态场景，展示交互式海洋生物动画。",
+        "title": "深海奇境动画网页"
+      },
+      "用量": {
+        "input_tokens": 8439,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 445,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 8884
+      },
+      "毫秒": 12575
+    },
+    {
+      "用例": "Chat标题",
+      "模型": "gemini-4-neon",
+      "结果": "通过",
+      "请求强度": "medium",
+      "结束状态": "stop",
+      "回答": {
+        "description": "打造沉浸式深海主题的交互动画网页。",
+        "title": "深海动画网页制作"
+      },
+      "用量": {
+        "completion_tokens": 721,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 8479,
+        "prompt_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 9200
+      },
+      "毫秒": 12108
+    },
+    {
+      "用例": "Anthropic标题",
+      "模型": "gemini-4-neon",
+      "结果": "通过",
+      "请求强度": "high",
+      "结束状态": "end_turn",
+      "回答": {
+        "description": "开发一个沉浸式的深海主题交互动画网页。",
+        "title": "深海动画网页制作"
+      },
+      "用量": {
+        "input_tokens": 8387,
+        "output_tokens": 274,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      },
+      "毫秒": 3468
+    },
+    {
+      "用例": "Gemini标题",
+      "模型": "gemini-4-neon",
+      "结果": "通过",
+      "请求强度": "high",
+      "结束状态": "STOP",
+      "回答": {
+        "title": "深海动画网页制作",
+        "description": "开发一个展示深海生物与海洋景观的沉浸式动画网页。"
+      },
+      "用量": {
+        "promptTokenCount": 8393,
+        "cachedContentTokenCount": 0,
+        "candidatesTokenCount": 459,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 8852
+      },
+      "毫秒": 2643
+    }
+  ],
+  "长输出初次未达验收": {
+    "输出token": 1520,
+    "结束状态": "stop",
+    "说明": "600行合成任务提前结束，非预算截断；改用直连对照相同的1200行任务后通过"
+  },
+  "长输出复测": [
+    {
+      "用例": "默认预算长输出",
+      "模型": "gemini-4-neon",
+      "结果": "通过",
+      "结束状态": "response.completed",
+      "回答": {
+        "行数": 1201,
+        "完整尾标": true
+      },
+      "用量": {
+        "input_tokens": 8448,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 22972,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 31420
+      },
+      "毫秒": 48027
+    }
+  ],
+  "三型号参数": [
+    {
+      "model": "gemini-4-carbon",
+      "asked": "high",
+      "http": 200,
+      "status": "completed",
+      "text": "OK",
+      "usage": {
+        "input_tokens": 8347,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 30,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 8377
+      },
+      "ms": 9449
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "asked": "high",
+      "http": 200,
+      "status": "completed",
+      "text": "OK",
+      "usage": {
+        "input_tokens": 8452,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 22,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 8474
+      },
+      "ms": 2494
+    },
+    {
+      "model": "gemini-4-neon",
+      "asked": "xhigh",
+      "http": 200,
+      "status": "completed",
+      "text": "OK",
+      "usage": {
+        "input_tokens": 8446,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 202,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 8648
+      },
+      "ms": 2244
+    }
+  ],
+  "网页核验": "CASA 账单显示 Low、Medium、High；长输出账单显示输入8448、输出22972，与宿主一致",
+  "参数诊断": [
+    {
+      "time": "2026-11-28T12:54:46.296Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": 1024,
+      "upstream_max_tokens": 1024,
+      "max_output_source": "client",
+      "requested_reasoning_effort": "low",
+      "upstream_reasoning_effort": "low",
+      "structured_output": "json_schema",
+      "finish_reason": "stop",
+      "output_tokens": 445
+    },
+    {
+      "time": "2026-11-28T12:54:58.410Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": 1024,
+      "upstream_max_tokens": 1024,
+      "max_output_source": "client",
+      "requested_reasoning_effort": "medium",
+      "upstream_reasoning_effort": "medium",
+      "structured_output": "json_schema",
+      "finish_reason": "stop",
+      "output_tokens": 721
+    },
+    {
+      "time": "2026-11-28T12:55:01.879Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": 1024,
+      "upstream_max_tokens": 1024,
+      "max_output_source": "client",
+      "requested_reasoning_effort": "high",
+      "upstream_reasoning_effort": "high",
+      "structured_output": "json_schema",
+      "finish_reason": "stop",
+      "output_tokens": 274
+    },
+    {
+      "time": "2026-11-28T12:55:04.521Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": 1024,
+      "upstream_max_tokens": 1024,
+      "max_output_source": "client",
+      "requested_reasoning_effort": "high",
+      "upstream_reasoning_effort": "high",
+      "structured_output": "json_schema",
+      "finish_reason": "stop",
+      "output_tokens": 459
+    },
+    {
+      "time": "2026-11-28T12:55:18.814Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": null,
+      "upstream_max_tokens": 65536,
+      "max_output_source": "channel_default",
+      "requested_reasoning_effort": "low",
+      "upstream_reasoning_effort": "low",
+      "structured_output": null,
+      "finish_reason": "stop",
+      "output_tokens": 1520
+    },
+    {
+      "time": "2026-11-28T12:56:38.569Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": null,
+      "upstream_max_tokens": 65536,
+      "max_output_source": "channel_default",
+      "requested_reasoning_effort": null,
+      "upstream_reasoning_effort": null,
+      "structured_output": null,
+      "finish_reason": "stop",
+      "output_tokens": 22972
+    },
+    {
+      "time": "2026-11-28T12:58:27.033Z",
+      "model": "gemini-4-carbon",
+      "requested_max_output_tokens": null,
+      "upstream_max_tokens": 65536,
+      "max_output_source": "channel_default",
+      "requested_reasoning_effort": "high",
+      "upstream_reasoning_effort": "high",
+      "structured_output": null,
+      "finish_reason": "stop",
+      "output_tokens": 30
+    },
+    {
+      "time": "2026-11-28T12:58:28.312Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": null,
+      "upstream_max_tokens": 65536,
+      "max_output_source": "channel_default",
+      "requested_reasoning_effort": null,
+      "upstream_reasoning_effort": null,
+      "structured_output": null,
+      "finish_reason": "tool_calls",
+      "output_tokens": 89
+    },
+    {
+      "time": "2026-11-28T12:58:29.522Z",
+      "model": "gemini-4-hydrogen",
+      "requested_max_output_tokens": null,
+      "upstream_max_tokens": 65536,
+      "max_output_source": "channel_default",
+      "requested_reasoning_effort": "high",
+      "upstream_reasoning_effort": "high",
+      "structured_output": null,
+      "finish_reason": "stop",
+      "output_tokens": 22
+    },
+    {
+      "time": "2026-11-28T12:58:31.772Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": null,
+      "upstream_max_tokens": 65536,
+      "max_output_source": "channel_default",
+      "requested_reasoning_effort": "high",
+      "upstream_reasoning_effort": "high",
+      "structured_output": null,
+      "finish_reason": "stop",
+      "output_tokens": 202
+    },
+    {
+      "time": "2026-11-28T12:58:38.305Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": null,
+      "upstream_max_tokens": 65536,
+      "max_output_source": "channel_default",
+      "requested_reasoning_effort": null,
+      "upstream_reasoning_effort": null,
+      "structured_output": null,
+      "finish_reason": "stop",
+      "output_tokens": 39
+    },
+    {
+      "time": "2026-11-28T12:58:43.732Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": null,
+      "upstream_max_tokens": 65536,
+      "max_output_source": "channel_default",
+      "requested_reasoning_effort": null,
+      "upstream_reasoning_effort": null,
+      "structured_output": null,
+      "finish_reason": "tool_calls",
+      "output_tokens": 92
+    },
+    {
+      "time": "2026-11-28T12:58:45.657Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": null,
+      "upstream_max_tokens": 65536,
+      "max_output_source": "channel_default",
+      "requested_reasoning_effort": null,
+      "upstream_reasoning_effort": null,
+      "structured_output": null,
+      "finish_reason": "stop",
+      "output_tokens": 93
+    },
+    {
+      "time": "2026-11-28T12:58:49.760Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": 100,
+      "upstream_max_tokens": 100,
+      "max_output_source": "client",
+      "requested_reasoning_effort": null,
+      "upstream_reasoning_effort": null,
+      "structured_output": null,
+      "finish_reason": "tool_calls",
+      "output_tokens": 89
+    },
+    {
+      "time": "2026-11-28T12:58:51.592Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": 100,
+      "upstream_max_tokens": 100,
+      "max_output_source": "client",
+      "requested_reasoning_effort": null,
+      "upstream_reasoning_effort": null,
+      "structured_output": null,
+      "finish_reason": "stop",
+      "output_tokens": 8
+    },
+    {
+      "time": "2026-11-28T12:58:54.594Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": null,
+      "upstream_max_tokens": 65536,
+      "max_output_source": "channel_default",
+      "requested_reasoning_effort": null,
+      "upstream_reasoning_effort": null,
+      "structured_output": null,
+      "finish_reason": "tool_calls",
+      "output_tokens": 72
+    },
+    {
+      "time": "2026-11-28T12:58:59.591Z",
+      "model": "gemini-4-neon",
+      "requested_max_output_tokens": null,
+      "upstream_max_tokens": 65536,
+      "max_output_source": "channel_default",
+      "requested_reasoning_effort": null,
+      "upstream_reasoning_effort": null,
+      "structured_output": null,
+      "finish_reason": "stop",
+      "output_tokens": 8
+    }
+  ],
+  "标题边界": "未修改真实会话标题。目标历史未找到自动标题请求，客户端是否发起和保存仍未完成界面级验收。",
+  "更新后工具闭环": {
+    "日期": "2026-11-28T12:58:59.592Z",
+    "宿主验收": true,
+    "明细": [
+      {
+        "模型": "gemini-4-neon",
+        "协议": "responses",
+        "结果": "通过",
+        "工具名": "echo",
+        "完整参数": {
+          "payload": "magpie-test-20261128"
+        },
+        "工具回传": "通过",
+        "毫秒": 20644,
+        "首轮用量": {
+          "input_tokens": 8286,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 89,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 8375
+        },
+        "续轮用量": {
+          "input_tokens": 8340,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 39,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 8379
+        },
+        "说明": "本机 MagPie 原 CASA 路由真实验收"
+      },
+      {
+        "模型": "gemini-4-neon",
+        "协议": "chat",
+        "结果": "通过",
+        "工具名": "echo",
+        "完整参数": {
+          "payload": "magpie-test-20261128"
+        },
+        "工具回传": "通过",
+        "毫秒": 7350,
+        "首轮用量": {
+          "completion_tokens": 92,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 8273,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 8365
+        },
+        "续轮用量": {
+          "completion_tokens": 93,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 2049,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2142
+        },
+        "说明": "本机 MagPie 原 CASA 路由真实验收"
+      },
+      {
+        "模型": "gemini-4-neon",
+        "协议": "anthropic",
+        "结果": "通过",
+        "工具名": "echo",
+        "完整参数": {
+          "payload": "magpie-test-20261128"
+        },
+        "工具回传": "通过",
+        "毫秒": 5933,
+        "首轮用量": {
+          "input_tokens": 8285,
+          "output_tokens": 89,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "续轮用量": {
+          "input_tokens": 2049,
+          "output_tokens": 8,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "说明": "本机 MagPie 原 CASA 路由真实验收"
+      },
+      {
+        "模型": "gemini-4-neon",
+        "协议": "gemini",
+        "结果": "通过",
+        "工具名": "echo",
+        "完整参数": {
+          "payload": "magpie-test-20261128"
+        },
+        "工具回传": "通过",
+        "毫秒": 7999,
+        "首轮用量": {
+          "promptTokenCount": 8283,
+          "cachedContentTokenCount": 0,
+          "candidatesTokenCount": 72,
+          "thoughtsTokenCount": 0,
+          "totalTokenCount": 8355
+        },
+        "续轮用量": {
+          "promptTokenCount": 2049,
+          "cachedContentTokenCount": 0,
+          "candidatesTokenCount": 8,
+          "thoughtsTokenCount": 0,
+          "totalTokenCount": 2057
+        },
+        "说明": "本机 MagPie 原 CASA 路由真实验收"
+      }
+    ]
+  }
+}

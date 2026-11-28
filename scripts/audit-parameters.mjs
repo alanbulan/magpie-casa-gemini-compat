@@ -21,10 +21,11 @@ const cases = [
   { name: 'Anthropic标题', protocol: 'anthropic', path: '/v1/messages', effort: 'high', body: { model: `casa/${model}`, stream: true, max_tokens: 1024, thinking: { type: 'adaptive' }, output_config: { effort: 'high', format: { type: 'json_schema', schema } }, messages: [{ role: 'user', content: prompt }] } },
   { name: 'Gemini标题', protocol: 'gemini', path: `/v1beta/models/casa/${model}:streamGenerateContent?alt=sse`, effort: 'high', body: { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 1024, thinkingConfig: { thinkingLevel: 'high' }, responseMimeType: 'application/json', responseJsonSchema: schema } } },
 ];
-if (process.env.CASA_LONG_OUTPUT === '1') cases.push({ name: '默认预算长输出', protocol: 'responses', path: '/v1/responses', effort: 'low', body: { model: `casa/${model}`, stream: true, reasoning: { effort: 'low' }, input: '这是输出长度诊断。请连续输出 600 行纯文本，不省略，不写解释。每行格式是四位递增编号加上一句完全相同的英文，如 0001 The quick brown fox jumps over the lazy dog near the quiet river. 从0001一直写到0600，最后单独一行写END_OF_600。必须完整逐行写出。' } });
+if (process.env.CASA_LONG_OUTPUT === '1') cases.push({ name: '默认预算长输出', protocol: 'responses', path: '/v1/responses', body: { model: `casa/${model}`, stream: true, input: '这是输出长度诊断。请连续输出 1200 行纯文本，不省略，不写解释。每行格式是四位递增编号加上一句完全相同的英文，如 0001 The quick brown fox jumps over the lazy dog near the quiet river. 从0001一直写到1200，最后单独一行写END_OF_1200。必须完整逐行写出。' } });
 const results = [];
-for (const c of cases) {
-  const start = Date.now();
+const selected = process.env.CASA_AUDIT_CASES?.split(',');
+for (const c of cases.filter(c => !selected || selected.includes(c.name))) {
+  const start = Date.now(); let observed;
   try {
     const response = await fetch(new URL(c.path, origin), { method: 'POST', headers: { authorization: `Bearer ${settings.lanKey}`, 'content-type': 'application/json', 'user-agent': 'casa-gemini-parameters-audit/0.2.4', ...c.headers }, body: JSON.stringify(c.body), signal: AbortSignal.timeout(620000) });
     const raw = await response.text(), events = frames(raw);
@@ -41,11 +42,12 @@ for (const c of cases) {
     } else {
       text = events.flatMap(e => e.candidates ?? []).flatMap(c => c.content?.parts ?? []).filter(p => !p.thought).map(p => p.text ?? '').join(''); usage = events.findLast(e => e.usageMetadata)?.usageMetadata; stop = events.flatMap(e => e.candidates ?? []).findLast(c => c.finishReason)?.finishReason;
     }
+    observed = { 结束状态: stop, 用量: usage, 输出字符: text.length, 行数: text.split('\n').length };
     let answer;
-    if (c.name === '默认预算长输出') { assert.ok(usage.output_tokens > 8192); assert.ok(text.includes('END_OF_600')); answer = { 行数: text.split('\n').length, 完整尾标: true }; }
+    if (c.name === '默认预算长输出') { assert.ok(usage.output_tokens > 8192); assert.ok(text.includes('END_OF_1200')); answer = { 行数: text.split('\n').length, 完整尾标: true }; }
     else { answer = JSON.parse(text); assert.equal(typeof answer.title, 'string'); assert.ok(answer.title.length > 0 && answer.title.length <= 30); assert.equal(typeof answer.description, 'string'); }
     const row = { 用例: c.name, 模型: model, 结果: '通过', 请求强度: c.effort, 结束状态: stop, 回答: answer, 用量: usage, 毫秒: Date.now() - start }; results.push(row); console.log(JSON.stringify(row));
-  } catch (e) { const row = { 用例: c.name, 结果: '失败', 错误: e.message, 毫秒: Date.now() - start }; results.push(row); console.log(JSON.stringify(row)); }
+  } catch (e) { const row = { 用例: c.name, 结果: '失败', 错误: e.message, ...observed, 毫秒: Date.now() - start }; results.push(row); console.log(JSON.stringify(row)); }
   await writeFile(`${dir}/宿主参数验收.json`, JSON.stringify({ 时间: new Date().toISOString(), 结果: results }, null, 2));
 }
 if (results.some(r => r.结果 === '失败')) process.exitCode = 1;
