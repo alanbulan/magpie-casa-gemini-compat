@@ -47,6 +47,8 @@ CASA 的 Gemini 流式响应可能把工具名称和参数拆成不同调用，�
 magpie plugin add github:alanbulan/magpie-casa-gemini-compat
 ```
 
+更新时可以将 GitHub 地址固定到本次提交：`magpie plugin add github:alanbulan/magpie-casa-gemini-compat#提交SHA`。MagPie 会替换同一个包并保留选项；仅重复添加未固定的地址可能沿用 Bun 锁文件中的旧提交，更新后应核对版本与提交号。
+
 安装后执行已安装包里的配置助手。它自动备份，只更改 CASA 的 Gemini 端点和本插件选项，不启动或重启 MagPie：
 
 ```sh

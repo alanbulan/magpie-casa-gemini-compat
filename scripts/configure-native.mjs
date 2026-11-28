@@ -11,7 +11,7 @@ const root = magpieConfigDir(), spec = 'github:alanbulan/magpie-casa-gemini-comp
 const read = async name => { const raw = await readFile(`${root}/${name}`, 'utf8'); return { raw, data: JSON.parse(raw) }; };
 const p = await read('providers.json'), s = await read('settings.json'), plugins = await read('plugins.json');
 const source = p.data.providers.find(v => v.id === 'casa');
-const entry = plugins.data.plugins.find(v => v.spec === spec);
+const entry = plugins.data.plugins.find(v => (v.spec === spec || v.spec.startsWith(`${spec}#`)));
 if (!source || !entry) throw new Error('请先保留 CASA 供应商，并通过 GitHub 安装本插件');
 const endpoint = `http://127.0.0.1:${DEFAULT_PORT}/v1beta`;
 let backupDir;
@@ -33,7 +33,7 @@ if (mode === 'enable') {
   if (!process.argv[3]) throw new Error('恢复必须指定启用时输出的备份目录');
   backupDir = resolve(process.argv[3]);
   const oldP = JSON.parse(await readFile(`${backupDir}/providers.json`, 'utf8')), oldPlugins = JSON.parse(await readFile(`${backupDir}/plugins.json`, 'utf8'));
-  const oldSource = oldP.providers.find(v => v.id === 'casa'), oldEntry = oldPlugins.plugins.find(v => v.spec === spec);
+  const oldSource = oldP.providers.find(v => v.id === 'casa'), oldEntry = oldPlugins.plugins.find(v => (v.spec === spec || v.spec.startsWith(`${spec}#`)));
   if (!oldSource || !oldEntry || source.gemini !== endpoint) throw new Error('当前端点或备份不匹配，保留配置');
   source.gemini = oldSource.gemini;
   // 只恢复本次改过的字段，保留其后的其他用户设置。
