@@ -16,7 +16,8 @@
     "audit:parameters": "node scripts/audit-parameters.mjs",
     "audit:schema": "node scripts/audit-schema.mjs",
     "audit:effort": "node scripts/audit-effort.mjs",
-    "audit:stream": "node scripts/audit-stream.mjs"
+    "audit:stream": "node scripts/audit-stream.mjs",
+    "audit:codex": "node scripts/audit-codex.mjs"
   },
   "engines": {
     "node": ">=24"

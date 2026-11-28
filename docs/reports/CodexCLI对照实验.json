@@ -1,0 +1,1029 @@
+{
+  "日期": "2026-11-28",
+  "说明": "真实 Codex CLI 任务；所有正文、工具执行及文件均限于合成实验目录。",
+  "实验": [
+    {
+      "实验": "A2插件流式复核",
+      "模型": "gemini-4-carbon",
+      "档位": "high",
+      "CLI版本": "0.172.0",
+      "退出码": 1,
+      "超时": false,
+      "总毫秒": 64905,
+      "命令执行数": 0,
+      "文件修改事件数": 0,
+      "命令成功数": 0,
+      "实际文件内容正确": false,
+      "实际验证成功": false,
+      "最终答复正确": false,
+      "请求": [
+        {
+          "序号": 1,
+          "开始时间": "2026-11-28T15:04:37.054Z",
+          "路径": "/v1/responses",
+          "正文分片数": 2,
+          "工具增量数": 0,
+          "工具完成数": 0,
+          "模型": "casa/gemini-4-carbon",
+          "请求流式": true,
+          "推理": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 0,
+          "历史工具回传数": 0,
+          "HTTP状态": 200,
+          "首正文毫秒": 61452,
+          "末正文毫秒": 61453,
+          "完成状态": "response.failed",
+          "传输错误": "AbortError",
+          "总毫秒": 62678
+        }
+      ],
+      "插件诊断": [],
+      "原厂商账本": [
+        {
+          "时间": "2026-11-28T23:04:37.067351+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-carbon",
+          "账户": "gemini",
+          "档位": "high",
+          "状态": 499,
+          "输入": 0,
+          "输出": 0,
+          "缓存": 0
+        }
+      ],
+      "CLI错误": [
+        "stream disconnected before completion: 上游工具参数不符合声明的结构",
+        "stream disconnected before completion: 上游工具参数不符合声明的结构"
+      ]
+    },
+    {
+      "实验": "A插件流式",
+      "模型": "gemini-4-carbon",
+      "档位": "high",
+      "CLI版本": "0.172.0",
+      "退出码": 1,
+      "超时": false,
+      "总毫秒": 13273,
+      "命令执行数": 0,
+      "文件修改事件数": 0,
+      "命令成功数": 0,
+      "实际文件内容正确": false,
+      "实际验证成功": false,
+      "最终答复正确": false,
+      "请求": [
+        {
+          "序号": 1,
+          "开始时间": "2026-11-28T15:00:32.868Z",
+          "路径": "/v1/responses",
+          "正文分片数": 7,
+          "工具增量数": 0,
+          "工具完成数": 0,
+          "模型": "casa/gemini-4-carbon",
+          "请求流式": true,
+          "推理": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 0,
+          "历史工具回传数": 0,
+          "HTTP状态": 200,
+          "首正文毫秒": 4972,
+          "末正文毫秒": 5082,
+          "完成状态": "response.failed",
+          "传输错误": "AbortError",
+          "总毫秒": 10406
+        }
+      ],
+      "插件诊断": [],
+      "原厂商账本": [
+        {
+          "时间": "2026-11-28T23:00:32.909302+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-carbon",
+          "账户": "gemini",
+          "档位": "high",
+          "状态": 502,
+          "输入": 0,
+          "输出": 0,
+          "缓存": 0
+        }
+      ],
+      "CLI错误": [
+        "stream disconnected before completion: 上游工具参数不符合声明的结构",
+        "stream disconnected before completion: 上游工具参数不符合声明的结构"
+      ]
+    },
+    {
+      "实验": "A插件流式",
+      "模型": "gemini-4-neon",
+      "档位": "xhigh",
+      "CLI版本": "0.172.0",
+      "退出码": 1,
+      "超时": false,
+      "总毫秒": 225591,
+      "命令执行数": 1,
+      "文件修改事件数": 0,
+      "命令成功数": 1,
+      "实际文件内容正确": false,
+      "实际验证成功": false,
+      "最终答复正确": false,
+      "请求": [
+        {
+          "序号": 1,
+          "开始时间": "2026-11-28T15:03:10.242Z",
+          "路径": "/v1/responses",
+          "正文分片数": 1,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-neon",
+          "请求流式": true,
+          "推理": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 0,
+          "历史工具回传数": 0,
+          "HTTP状态": 200,
+          "首正文毫秒": 32051,
+          "末正文毫秒": 32051,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 14971,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens": 111,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 15082
+          },
+          "总毫秒": 72898,
+          "客户端完成后关闭": true
+        },
+        {
+          "序号": 2,
+          "开始时间": "2026-11-28T15:04:23.608Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 0,
+          "工具完成数": 0,
+          "模型": "casa/gemini-4-neon",
+          "请求流式": true,
+          "推理": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 1,
+          "历史工具回传数": 1,
+          "HTTP状态": 200,
+          "传输错误": "TimeoutError",
+          "总毫秒": 150007
+        }
+      ],
+      "插件诊断": [
+        {
+          "时间": "2026-11-28T15:04:23.128Z",
+          "轨道": "stream",
+          "传输模型": "gemini-4-neon-xhigh",
+          "上游模型": "gemini-4-neon",
+          "上游档位": "xhigh",
+          "结束": "tool_calls",
+          "明确缓存": null,
+          "用量输入": 14971,
+          "用量输出": 111
+        },
+        {
+          "时间": "2026-11-28T15:06:39.284Z",
+          "传输模型": "gemini-4-neon-xhigh",
+          "错误": "gateway_error"
+        }
+      ],
+      "原厂商账本": [
+        {
+          "时间": "2026-11-28T23:03:10.255661+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-neon",
+          "账户": "gemini",
+          "档位": "xhigh",
+          "状态": 200,
+          "输入": 14971,
+          "输出": 111,
+          "缓存": 0
+        },
+        {
+          "时间": "2026-11-28T23:04:23.621892+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-neon",
+          "账户": "gemini",
+          "档位": "xhigh",
+          "状态": 502,
+          "输入": 0,
+          "输出": 0,
+          "缓存": 0
+        },
+        {
+          "时间": "2026-11-28T23:04:23.620014+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-neon",
+          "账户": "gemini",
+          "档位": "xhigh",
+          "状态": 499,
+          "输入": 0,
+          "输出": 0,
+          "缓存": 0
+        }
+      ],
+      "CLI错误": [
+        "stream disconnected before completion: stream closed before response.completed",
+        "stream disconnected before completion: stream closed before response.completed"
+      ]
+    },
+    {
+      "实验": "B2关闭插件固定模型名",
+      "模型": "gemini-4-carbon",
+      "档位": "high",
+      "CLI版本": "0.172.0",
+      "退出码": 0,
+      "超时": false,
+      "总毫秒": 23654,
+      "命令执行数": 5,
+      "文件修改事件数": 1,
+      "命令成功数": 5,
+      "实际文件内容正确": true,
+      "实际验证成功": true,
+      "最终答复正确": true,
+      "请求": [
+        {
+          "序号": 1,
+          "开始时间": "2026-11-28T15:10:00.703Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-carbon",
+          "请求流式": true,
+          "推理": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 0,
+          "历史工具回传数": 0,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23088,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens": 514,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 23602
+          },
+          "总毫秒": 4332,
+          "客户端完成后关闭": true
+        },
+        {
+          "序号": 2,
+          "开始时间": "2026-11-28T15:10:05.407Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-carbon",
+          "请求流式": true,
+          "推理": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 1,
+          "历史工具回传数": 1,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 106848,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens": 125,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 106973
+          },
+          "总毫秒": 2208
+        },
+        {
+          "序号": 3,
+          "开始时间": "2026-11-28T15:10:07.903Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-carbon",
+          "请求流式": true,
+          "推理": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 2,
+          "历史工具回传数": 2,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23428,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 10240
+            },
+            "output_tokens": 342,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 23770
+          },
+          "总毫秒": 3234,
+          "客户端完成后关闭": true
+        },
+        {
+          "序号": 4,
+          "开始时间": "2026-11-28T15:10:11.412Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-carbon",
+          "请求流式": true,
+          "推理": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 3,
+          "历史工具回传数": 3,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23559,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 20480
+            },
+            "output_tokens": 26,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 23585
+          },
+          "总毫秒": 2247
+        },
+        {
+          "序号": 5,
+          "开始时间": "2026-11-28T15:10:14.040Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-carbon",
+          "请求流式": true,
+          "推理": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 4,
+          "历史工具回传数": 4,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23654,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 20480
+            },
+            "output_tokens": 95,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 23749
+          },
+          "总毫秒": 2547,
+          "客户端完成后关闭": true
+        },
+        {
+          "序号": 6,
+          "开始时间": "2026-11-28T15:10:16.955Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-carbon",
+          "请求流式": true,
+          "推理": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 5,
+          "历史工具回传数": 5,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23810,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 20480
+            },
+            "output_tokens": 25,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 23835
+          },
+          "总毫秒": 1706,
+          "客户端完成后关闭": true
+        },
+        {
+          "序号": 7,
+          "开始时间": "2026-11-28T15:10:18.947Z",
+          "路径": "/v1/responses",
+          "正文分片数": 2,
+          "工具增量数": 0,
+          "工具完成数": 0,
+          "模型": "casa/gemini-4-carbon",
+          "请求流式": true,
+          "推理": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 6,
+          "历史工具回传数": 6,
+          "HTTP状态": 200,
+          "首正文毫秒": 1386,
+          "末正文毫秒": 1386,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 109504,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 109557
+          },
+          "总毫秒": 1387,
+          "客户端完成后关闭": true
+        }
+      ],
+      "插件诊断": [],
+      "原厂商账本": [
+        {
+          "时间": "2026-11-28T23:10:00.712995+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-carbon",
+          "账户": "gemini",
+          "档位": "high",
+          "状态": 200,
+          "输入": 23088,
+          "输出": 514,
+          "缓存": 0
+        },
+        {
+          "时间": "2026-11-28T23:10:05.413108+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-carbon",
+          "账户": "gemini",
+          "档位": "high",
+          "状态": 200,
+          "输入": 106848,
+          "输出": 125,
+          "缓存": 0
+        },
+        {
+          "时间": "2026-11-28T23:10:07.905826+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-carbon",
+          "账户": "gemini",
+          "档位": "high",
+          "状态": 200,
+          "输入": 13188,
+          "输出": 342,
+          "缓存": 10240
+        },
+        {
+          "时间": "2026-11-28T23:10:11.414521+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-carbon",
+          "账户": "gemini",
+          "档位": "high",
+          "状态": 200,
+          "输入": 3079,
+          "输出": 26,
+          "缓存": 20480
+        },
+        {
+          "时间": "2026-11-28T23:10:14.043+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-carbon",
+          "账户": "gemini",
+          "档位": "high",
+          "状态": 200,
+          "输入": 3174,
+          "输出": 95,
+          "缓存": 20480
+        },
+        {
+          "时间": "2026-11-28T23:10:16.95926+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-carbon",
+          "账户": "gemini",
+          "档位": "high",
+          "状态": 200,
+          "输入": 3330,
+          "输出": 25,
+          "缓存": 20480
+        },
+        {
+          "时间": "2026-11-28T23:10:18.95468+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-carbon",
+          "账户": "gemini",
+          "档位": "high",
+          "状态": 200,
+          "输入": 109504,
+          "输出": 53,
+          "缓存": 0
+        }
+      ],
+      "CLI错误": []
+    },
+    {
+      "实验": "B2关闭插件固定模型名",
+      "模型": "gemini-4-neon",
+      "档位": "xhigh",
+      "CLI版本": "0.172.0",
+      "退出码": 0,
+      "超时": false,
+      "总毫秒": 21528,
+      "命令执行数": 5,
+      "文件修改事件数": 1,
+      "命令成功数": 5,
+      "实际文件内容正确": true,
+      "实际验证成功": true,
+      "最终答复正确": true,
+      "请求": [
+        {
+          "序号": 1,
+          "开始时间": "2026-11-28T15:10:00.932Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-neon",
+          "请求流式": true,
+          "推理": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 0,
+          "历史工具回传数": 0,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23081,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "output_tokens": 415,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 23496
+          },
+          "总毫秒": 4541
+        },
+        {
+          "序号": 2,
+          "开始时间": "2026-11-28T15:10:05.863Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-neon",
+          "请求流式": true,
+          "推理": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 1,
+          "历史工具回传数": 1,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23182,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 20480
+            },
+            "output_tokens": 66,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 23248
+          },
+          "总毫秒": 1535,
+          "客户端完成后关闭": true
+        },
+        {
+          "序号": 3,
+          "开始时间": "2026-11-28T15:10:07.683Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-neon",
+          "请求流式": true,
+          "推理": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 2,
+          "历史工具回传数": 2,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23423,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 20480
+            },
+            "output_tokens": 414,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 23837
+          },
+          "总毫秒": 2466,
+          "客户端完成后关闭": true
+        },
+        {
+          "序号": 4,
+          "开始时间": "2026-11-28T15:10:10.429Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-neon",
+          "请求流式": true,
+          "推理": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 3,
+          "历史工具回传数": 3,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23554,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 20480
+            },
+            "output_tokens": 26,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 23580
+          },
+          "总毫秒": 1517,
+          "客户端完成后关闭": true
+        },
+        {
+          "序号": 5,
+          "开始时间": "2026-11-28T15:10:12.323Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-neon",
+          "请求流式": true,
+          "推理": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 4,
+          "历史工具回传数": 4,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23651,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 20480
+            },
+            "output_tokens": 105,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 23756
+          },
+          "总毫秒": 1798,
+          "客户端完成后关闭": true
+        },
+        {
+          "序号": 6,
+          "开始时间": "2026-11-28T15:10:14.517Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 1,
+          "工具完成数": 1,
+          "模型": "casa/gemini-4-neon",
+          "请求流式": true,
+          "推理": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 5,
+          "历史工具回传数": 5,
+          "HTTP状态": 200,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23815,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 20480
+            },
+            "output_tokens": 25,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 23840
+          },
+          "总毫秒": 1620,
+          "客户端完成后关闭": true
+        },
+        {
+          "序号": 7,
+          "开始时间": "2026-11-28T15:10:16.443Z",
+          "路径": "/v1/responses",
+          "正文分片数": 1,
+          "工具增量数": 0,
+          "工具完成数": 0,
+          "模型": "casa/gemini-4-neon",
+          "请求流式": true,
+          "推理": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 6,
+          "历史工具回传数": 6,
+          "HTTP状态": 200,
+          "首正文毫秒": 1937,
+          "末正文毫秒": 1937,
+          "完成状态": "response.completed",
+          "用量": {
+            "input_tokens": 23942,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 20480
+            },
+            "output_tokens": 238,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 24180
+          },
+          "总毫秒": 1984,
+          "客户端完成后关闭": true
+        }
+      ],
+      "插件诊断": [],
+      "原厂商账本": [
+        {
+          "时间": "2026-11-28T23:10:00.942066+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-neon",
+          "账户": "gemini",
+          "档位": "xhigh",
+          "状态": 200,
+          "输入": 23081,
+          "输出": 415,
+          "缓存": 0
+        },
+        {
+          "时间": "2026-11-28T23:10:05.865428+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-neon",
+          "账户": "gemini",
+          "档位": "xhigh",
+          "状态": 200,
+          "输入": 2702,
+          "输出": 66,
+          "缓存": 20480
+        },
+        {
+          "时间": "2026-11-28T23:10:07.689735+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-neon",
+          "账户": "gemini",
+          "档位": "xhigh",
+          "状态": 200,
+          "输入": 2943,
+          "输出": 414,
+          "缓存": 20480
+        },
+        {
+          "时间": "2026-11-28T23:10:10.435848+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-neon",
+          "账户": "gemini",
+          "档位": "xhigh",
+          "状态": 200,
+          "输入": 3074,
+          "输出": 26,
+          "缓存": 20480
+        },
+        {
+          "时间": "2026-11-28T23:10:12.328077+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-neon",
+          "账户": "gemini",
+          "档位": "xhigh",
+          "状态": 200,
+          "输入": 3171,
+          "输出": 105,
+          "缓存": 20480
+        },
+        {
+          "时间": "2026-11-28T23:10:14.520802+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-neon",
+          "账户": "gemini",
+          "档位": "xhigh",
+          "状态": 200,
+          "输入": 3335,
+          "输出": 25,
+          "缓存": 20480
+        },
+        {
+          "时间": "2026-11-28T23:10:16.45148+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-neon",
+          "账户": "gemini",
+          "档位": "xhigh",
+          "状态": 200,
+          "输入": 3462,
+          "输出": 238,
+          "缓存": 20480
+        }
+      ],
+      "CLI错误": []
+    },
+    {
+      "实验": "B关闭插件",
+      "模型": "gemini-4-carbon",
+      "档位": "high",
+      "CLI版本": "0.172.0",
+      "退出码": 1,
+      "超时": false,
+      "总毫秒": 2575,
+      "命令执行数": 0,
+      "文件修改事件数": 0,
+      "命令成功数": 0,
+      "实际文件内容正确": false,
+      "实际验证成功": false,
+      "最终答复正确": false,
+      "请求": [
+        {
+          "序号": 1,
+          "开始时间": "2026-11-28T15:08:55.481Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 0,
+          "工具完成数": 0,
+          "模型": "casa/gemini-4-carbon",
+          "请求流式": true,
+          "推理": {
+            "effort": "high",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 0,
+          "历史工具回传数": 0,
+          "HTTP状态": 404,
+          "总毫秒": 288
+        }
+      ],
+      "插件诊断": [],
+      "原厂商账本": [
+        {
+          "时间": "2026-11-28T23:08:55.490151+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-carbon",
+          "账户": "gemini",
+          "档位": "high",
+          "状态": 404,
+          "输入": 0,
+          "输出": 0,
+          "缓存": 0
+        }
+      ],
+      "CLI错误": [
+        "unexpected status 404 Not Found: CASA: Resource not found (HTTP 404, not_found_error, request id [已省略]), url: http://127.0.0.1:[临时端口]/v1/responses, request id [已省略]",
+        "unexpected status 404 Not Found: CASA: Resource not found (HTTP 404, not_found_error, request id [已省略]), url: http://127.0.0.1:[临时端口]/v1/responses, request id [已省略]"
+      ]
+    },
+    {
+      "实验": "B关闭插件",
+      "模型": "gemini-4-neon",
+      "档位": "xhigh",
+      "CLI版本": "0.172.0",
+      "退出码": 1,
+      "超时": false,
+      "总毫秒": 2324,
+      "命令执行数": 0,
+      "文件修改事件数": 0,
+      "命令成功数": 0,
+      "实际文件内容正确": false,
+      "实际验证成功": false,
+      "最终答复正确": false,
+      "请求": [
+        {
+          "序号": 1,
+          "开始时间": "2026-11-28T15:09:05.038Z",
+          "路径": "/v1/responses",
+          "正文分片数": 0,
+          "工具增量数": 0,
+          "工具完成数": 0,
+          "模型": "casa/gemini-4-neon",
+          "请求流式": true,
+          "推理": {
+            "effort": "xhigh",
+            "summary": "auto"
+          },
+          "工具定义数": 13,
+          "历史工具调用数": 0,
+          "历史工具回传数": 0,
+          "HTTP状态": 404,
+          "总毫秒": 299
+        }
+      ],
+      "插件诊断": [],
+      "原厂商账本": [
+        {
+          "时间": "2026-11-28T23:09:05.047205+08:00",
+          "厂商": "casa",
+          "模型": "gemini-4-neon",
+          "账户": "gemini",
+          "档位": "xhigh",
+          "状态": 404,
+          "输入": 0,
+          "输出": 0,
+          "缓存": 0
+        }
+      ],
+      "CLI错误": [
+        "unexpected status 404 Not Found: CASA: Resource not found (HTTP 404, not_found_error, request id [已省略]), url: http://127.0.0.1:[临时端口]/v1/responses, request id [已省略]",
+        "unexpected status 404 Not Found: CASA: Resource not found (HTTP 404, not_found_error, request id [已省略]), url: http://127.0.0.1:[临时端口]/v1/responses, request id [已省略]"
+      ]
+    }
+  ],
+  "恢复核对": {
+    "插件启用": true,
+    "插件选项已恢复": true,
+    "模型配置已恢复": true,
+    "供应商配置未改": true,
+    "当前模型API": {
+      "casa/gemini-4-carbon": "gemini",
+      "casa/gemini-4-hydrogen": "gemini",
+      "casa/gemini-4-neon": "chat"
+    }
+  }
+}

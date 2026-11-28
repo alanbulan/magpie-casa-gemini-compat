@@ -32,6 +32,8 @@ CASA 的 Gemini 流式响应可能把工具名称和参数拆成不同调用，�
 
 2026-11-28 追加[真流式复测](./docs/真流式复测.md)：三个 Gemini 模型均观察到正文提前分段到达，单工具、并行工具及两轮结果回传通过；Carbon、Neon 绕开插件直连 CASA 的工具往返也通过。此前工具拆分故障本批未复现，缓存仍不稳定。生产默认继续使用同步轨道；`npm run audit:stream` 可独立复测，不改运行配置。
 
+**后续真实 Codex CLI 验收发现新的边界：** 插件真流式下 Carbon 两次工具参数校验失败，Neon 在一次命令后等待超时；关闭插件、将 MagPie API 设为 Chat 并固定 CASA 基础模型名后，两模型均完成读取、补丁修改、执行测试、写入与复核文件。尚不建议把插件真流式作为默认路径。详见 [Codex CLI 对照实验](./docs/CodexCLI对照实验.md)。
+
 ## 0.2.6 MagPie 升级兼容
 
 - 适配 MagPie 0.1.5037 的模型档位家族：将已配置 Gemini 基础模型衍生的 `-minimal/-low/-medium/-high/-xhigh` 传输名还原为 CASA Chat 模型名，并保留推理强度，修复升级后“模型不可用”的 404。
@@ -103,7 +105,7 @@ magpie plugin off github:alanbulan/magpie-casa-gemini-compat
 
 默认配置位于 [config.json](./config.json)，严格结构见 [config.schema.json](./config.schema.json)。需要自定义时，将配置复制到插件目录之外，通过 MagPie `plugins.json` 中该插件条目的 `options.configPath` 指向它；不要改动其他插件条目。完整示例见 [配置说明](./docs/配置说明.md)。
 
-默认是轨道 A（同步整包），每 8 秒发送 `: keep-alive` 注释。轨道 B 需要显式 `streamVerified:true`；新版实测允许进一步试用，但不保证所有上游池和时段均正常，详见[真流式复测](./docs/真流式复测.md)。
+默认是轨道 A（同步整包），每 8 秒发送 `: keep-alive` 注释。轨道 B 需要显式 `streamVerified:true`；合成工具测试通过，但后续真实 Codex CLI 未通过完整任务验收，详见[对照实验](./docs/CodexCLI对照实验.md)。
 
 默认读取 `$XDG_CONFIG_HOME/magpie/providers.json`，未设置时读取 `~/.config/magpie/providers.json`。日志位于该配置目录下的 `plugin-work/casa-gemini-compat/diagnostics.jsonl`；`options.runtimeDir` 可以改位置。日志记录哈希、计数、结构掩码与重试轨迹，不记录真实密钥、用户正文或工具参数。会话默认只在内存保存，重启后会重新冷校准；可选 `sessions.statePath` 会把会话正文写入权限受限的本地状态文件，需自行管理保留时间。
 
