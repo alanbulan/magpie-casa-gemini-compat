@@ -27,9 +27,14 @@ const config = await loadConfig();
 const ir = normalize(decodeRequest({ model, messages: [{ role: 'user', content: '检查定义' }], tools }, 'anthropic'), config);
 const dialects = Object.fromEntries([...new Set(tools.map(t => t.input_schema?.$schema ?? '未声明（draft-07）'))].map(d => [d, tools.filter(t => (t.input_schema?.$schema ?? '未声明（draft-07）') === d).length]));
 const candidate = process.env.CASA_SCHEMA_ENGINE === '1';
+const candidateTrack = process.env.CASA_SCHEMA_TRACK ?? 'sync';
+if (!['sync', 'stream'].includes(candidateTrack)) throw Error('候选传输轨道无效');
+if (!candidate && candidateTrack !== 'sync') throw Error('轨道切换只允许在独立候选引擎中使用，不改生产配置');
 let send;
+const diagnostics = [];
 if (candidate) {
-  const gateway = await new Gateway({ config, credentialResolver: makeCredentialResolver(root) }).init();
+  for (const channel of config.channels) { channel.track = candidateTrack; channel.streamVerified = candidateTrack === 'stream'; }
+  const gateway = await new Gateway({ config, credentialResolver: makeCredentialResolver(root), logger: row => diagnostics.push(row) }).init();
   send = body => gateway.handle(new Request('http://127.0.0.1/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, model }), signal: AbortSignal.timeout(180000) }));
 } else {
   const settings = JSON.parse(await readFile(`${root}/settings.json`, 'utf8'));
@@ -51,8 +56,9 @@ function parseAnthropic(text, stream) {
   const end = events.find(e => e.type === 'message_delta');
   return { content: content.map(({ json, ...b }) => b.type === 'tool_use' ? { ...b, input: json ? JSON.parse(json) : b.input } : b), stop_reason: end?.delta?.stop_reason, usage: { ...events[0].message?.usage, ...end?.usage } };
 }
-const report = { 时间: new Date().toISOString(), 插件版本: JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')).version, 路径: candidate ? '候选代码直接调用 CASA' : '本机 MagPie 原 CASA 路由', 工具总数: tools.length, 规范化通过: ir.tools.length, 草案分布: dialects, 说明: '复用工具定义，使用合成短正文与合成工具结果，不执行工具、不发送原对话或图片。', 明细: [] };
+const report = { 时间: new Date().toISOString(), 插件版本: JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')).version, 路径: candidate ? '候选代码直接调用 CASA' : '本机 MagPie 原 CASA 路由', 候选轨道: candidate ? candidateTrack : null, 请求档位: effort, 模型: model, 工具总数: tools.length, 规范化通过: ir.tools.length, 草案分布: dialects, 说明: '复用工具定义，使用合成短正文与合成工具结果，不执行工具、不发送原对话或图片。', 明细: [] };
 for (const stream of [false, true]) {
+  if (process.env.CASA_SCHEMA_MODE && process.env.CASA_SCHEMA_MODE !== (stream ? 'sse' : 'json')) continue;
   const started = Date.now();
   try {
     const body = { model: `casa/${model}`, stream, max_tokens: 2048, tools, tool_choice: { type: 'tool', name: 'Read' }, thinking: { type: 'adaptive' }, output_config: { effort }, messages: [{ role: 'user', content: '这是工具协议测试。只调用 Read 一次，file_path 必须是 /tmp/magpie-schema-audit.txt。收到结果后只回复 SCHEMA_TOOL_OK。' }] };
@@ -63,7 +69,7 @@ for (const stream of [false, true]) {
     const second = await send(next), rawSecond = await second.text(); assert.equal(second.status, 200);
     const two = parseAnthropic(rawSecond, stream);
     assert.equal(two.stop_reason, 'end_turn'); assert.ok(two.content.some(c => c.text?.includes('SCHEMA_TOOL_OK')));
-    report.明细.push({ 模式: stream ? 'SSE' : 'JSON', 结果: '通过', 工具名: use.name, 参数: use.input, 工具回传: 'SCHEMA_TOOL_OK', 首轮用量: one.usage, 续轮用量: two.usage, 毫秒: Date.now() - started });
+    report.明细.push({ 模式: stream ? 'SSE' : 'JSON', 结果: '通过', 工具名: use.name, 参数: use.input, 工具回传: 'SCHEMA_TOOL_OK', 首轮用量: one.usage, 续轮用量: two.usage, ...(candidate ? { 上游计量: diagnostics.slice(-2).map(d => ({ 档位: d.upstream_reasoning_effort, 原始输入: d.raw_prompt_tokens, 明确缓存: d.reported_cached_tokens, 缓存证据: d.cache_evidence, 输出: d.output_tokens })) } : {}), 毫秒: Date.now() - started });
   } catch (e) { report.明细.push({ 模式: stream ? 'SSE' : 'JSON', 结果: '失败', 错误: e.message, 毫秒: Date.now() - started }); }
   console.log(JSON.stringify(report.明细.at(-1)));
   await writeFile(`${dir}/工具Schema验收.json`, JSON.stringify(report, null, 2), { mode: 0o600 });
