@@ -25,12 +25,13 @@
     {
       "id": "casa-cache",
       "sourceProvider": "casa",
-      "track": "sync",
-      "streamVerified": false,
+      "track": "stream",
+      "streamVerified": true,
       "timeoutMs": 600000,
       "defaultMaxOutputTokens": 65536,
       "trimRetries": 1,
       "toolCallRetries": 1,
+      "toolRetryTrack": "sync",
       "stickyUser": true,
       "keyNameByModel": [
         {

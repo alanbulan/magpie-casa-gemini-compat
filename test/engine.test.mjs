@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
-import { gateway, completion, requestBody, makeRequest, frames } from './helpers.mjs';
+import { gateway, completion, requestBody, makeRequest, frames, syncConfig } from './helpers.mjs';
 import { loadConfig, validateConfig } from '../lib/config.mjs';
 import { sse } from '../lib/util.mjs';
 import { SessionStore } from '../lib/store.mjs';
@@ -26,7 +26,7 @@ for (const protocol of ['responses', 'chat', 'anthropic', 'gemini']) {
 }
 test('SSE 注释心跳覆盖 502 降级，业务帧不会提前发送', async () => {
   let attempts = 0;
-  const config = await loadConfig();
+  const config = await syncConfig();
   config.channels.push({ ...config.channels[0], id: '备用Gemini测试通道' });
   const g = await gateway(async () => { attempts++; await delay(40); return attempts === 1 ? new Response('pool down', { status: 502 }) : Response.json(completion()); }, { ...config, heartbeatMs: 10 });
   const res = await g.handle(makeRequest('responses', requestBody('responses', true)));
@@ -114,7 +114,7 @@ for (const protocol of ['responses', 'chat', 'anthropic', 'gemini']) test(`${pro
 });
 test('配置拒绝未验收轨道 B、未知字段或无效边界', async () => {
   const cfg = await loadConfig(); assert.throws(() => validateConfig({ ...cfg, unexpected: true }), /配置无效/);
-  cfg.channels[0].track = 'stream'; assert.throws(() => validateConfig(cfg), /验收/);
+  cfg.channels[0].track = 'stream'; cfg.channels[0].streamVerified = false; assert.throws(() => validateConfig(cfg), /验收/);
 });
 test('过期会话与 previous_response_id 被清理', async () => {
   const cfg = await loadConfig(); const store = new SessionStore(cfg.sessions); store.slots.set('old', { touched: 0 }); store.responses.set('old', { touched: 0 }); store.prune(); assert.equal(store.slots.size, 0); assert.equal(store.responses.size, 0);

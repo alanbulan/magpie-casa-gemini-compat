@@ -27,7 +27,7 @@ function resultCalls(value, protocol, stream) {
   return events.flatMap(e => e.candidates ?? []).flatMap(c => c.content?.parts ?? []).filter(p => p.functionCall);
 }
 async function config(track = 'sync') {
-  const c = await loadConfig(); c.channels[0].track = track; c.channels[0].streamVerified = true; return c;
+  const c = await loadConfig(); c.channels[0].track = track; c.channels[0].streamVerified = true; c.channels[0].toolRetryTrack = 'same'; return c;
 }
 
 for (const protocol of protocols) for (const track of ['sync', 'stream']) for (const stream of [false, true]) {

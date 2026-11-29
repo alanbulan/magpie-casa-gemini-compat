@@ -52,7 +52,7 @@ test('同一次回答的重复工具调用 ID 被拒绝', () => {
   assert.throws(() => validateCalls([{ id: 'x', name: 'f', arguments: '{}' }, { id: 'x', name: 'f', arguments: '{}' }], [{ name: 'f', parameters: {} }]), /重复/);
 });
 test('备用 Gemini 通道成功后会话在 TTL 内继续使用它', async () => {
-  const cfg = structuredClone(config); cfg.channels.push({ ...cfg.channels[0], id: '备用通道' });
+  const cfg = structuredClone(config); cfg.channels[0].track = 'sync'; cfg.channels.push({ ...cfg.channels[0], id: '备用通道' });
   const seen = [];
   const g = await gateway(async (_url, init) => { seen.push(init.headers.authorization); return init.headers.authorization.includes('primary') ? new Response('', { status: 502 }) : Response.json(completion()); }, cfg);
   g.credentials = async channel => ({ key: channel.id === cfg.channels[0].id ? 'primary' : 'fallback', identity: channel.id, baseURL: 'https://example.invalid/v1' });

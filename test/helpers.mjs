@@ -14,8 +14,14 @@ export function makeRequest(protocol, body, signal) {
   return new Request(`http://127.0.0.1${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal });
 }
 export const completion = (usage = { prompt_tokens: 1000, completion_tokens: 10 }, tools = true) => ({ id: 'chat-test', model: 'gemini-test', choices: [{ index: 0, message: { role: 'assistant', content: 'hello', ...(tools ? { tool_calls: [{ id: 'call-upstream', type: 'function', function: { name: 'echo', arguments: '{"payload":"hello"}' } }] } : {}) }, finish_reason: tools ? 'tool_calls' : 'stop' }], usage });
+// 整包夹具显式使用轨道 A，避免把生产默认值误当成模拟上游协议。
+export async function syncConfig() {
+  const config = await loadConfig();
+  for (const channel of config.channels) { channel.track = 'sync'; channel.streamVerified = false; channel.toolRetryTrack = 'same'; }
+  return config;
+}
 export async function gateway(fetchImpl, changes = {}, logger = () => {}) {
-  const config = { ...await loadConfig(), ...changes };
+  const config = { ...await syncConfig(), ...changes };
   return new Gateway({ config, credentialResolver: async c => ({ key: 'test-secret', baseURL: 'http://upstream.invalid/v1', identity: c.id }), fetchImpl, logger }).init();
 }
 export function frames(text) {

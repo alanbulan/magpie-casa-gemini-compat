@@ -239,10 +239,14 @@
             "maximum": 3
           },
           "toolCallRetries": {
-            "description": "工具调用结构异常时，首条业务帧前按相同请求与账户重试。省略为 1，设为 0 关闭；一次客户端请求在所有通道合计最多 1 次额外工具重试。",
+            "description": "工具调用结构异常时，首条业务帧前使用同一正文与账户重试。省略为 1，设为 0 关闭；一次客户端请求在所有通道合计最多 1 次额外工具重试。",
             "type": "integer",
             "minimum": 0,
             "maximum": 1
+          },
+          "toolRetryTrack": {
+            "description": "same 保留当前传输轨道，省略时沿用 same；sync 在流式工具异常且尚未输出业务帧时，将这一次工具重试回退为同步整包。只改变 stream/stream_options，不改变正文、工具、模型、档位或账户。",
+            "enum": ["same", "sync"]
           },
           "stickyUser": {
             "type": "boolean"

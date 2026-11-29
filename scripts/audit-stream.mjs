@@ -56,7 +56,7 @@ async function observedFetch(url, init, observers) {
 }
 
 async function testModel(model) {
-  const report = { 模型: model, 说明: '独立内存引擎 + 真实 CASA；生产仍为同步轨道。', 正文: [], 工具: [], 缓存: [] };
+  const report = { 模型: model, 说明: '独立内存流式引擎 + 真实 CASA；不改变已安装插件的运行配置。', 正文: [], 工具: [], 缓存: [] };
   const save = () => writeFile(`${dir}/${model}.json`, JSON.stringify(report, null, 2), { mode: 0o600 });
   const observers = [], diagnostics = [];
   const cfg = structuredClone(config); cfg.channels[0].track = 'stream'; cfg.channels[0].streamVerified = true; cfg.channels[0].timeoutMs = 120000;
@@ -146,6 +146,11 @@ async function testModel(model) {
   }
   return report;
 }
-const results = await Promise.allSettled(models.map(testModel));
+// 多模型共用同一上游账户；串行检测，避免并发限流污染流式结论。
+const results = [];
+for (const model of models) {
+  try { results.push({ status: 'fulfilled', value: await testModel(model) }); }
+  catch (reason) { results.push({ status: 'rejected', reason }); }
+}
 await writeFile(`${dir}/汇总.json`, JSON.stringify({ 日期: new Date().toISOString(), 结果: results.map((r, i) => r.status === 'fulfilled' ? r.value : { 模型: models[i], 错误: r.reason?.message }) }, null, 2), { mode: 0o600 });
 if (results.some(r => r.status === 'rejected')) process.exitCode = 1;
