@@ -14,7 +14,9 @@
   <a href="./docs/实测与AB.md">测试与实测</a>
 </p>
 
-**2026-11-29：需要实时流式时，可停用插件，使用 MagPie → CASA Gemini Native。** 在 MagPie 0.1.5037 上固定三款模型的基础传输名、恢复 CASA 原生 Gemini 地址后，Claude Desktop 的 Carbon、Hydrogen、Neon 均通过真实文件与终端工具验收，三个测试会话均保存了自动标题。Neon 另观察到 61 个正文增量，在最终完成前持续到达。配置步骤与局限见 [无插件原生链路验收](./docs/无插件原生链路验收.md)。
+**0.2.7 路由自检：开启插件不等于模型已接入。** 模型 API 选 Chat 会直连 CASA、绕过同步桥；本版检查逐模型配置并提醒未接入。中午再次复现 Carbon Chat 真流式工具名称与参数分离，接回同步桥后 Claude Desktop 的 Read/Edit/Write/Bash 和 Codex CLI 实际任务均通过。Neon 的 Chat、Gemini 原站及 xhigh 别名当前均返回账户组不可用的 404。详见 [Carbon 工具拆分与 Neon 404](./docs/Carbon工具拆分与Neon404.md)。
+
+**2026-11-29 早间原生流式验收（历史记录）。** 在 MagPie 0.1.5037 上固定三款模型的基础传输名、恢复 CASA 原生 Gemini 地址后，Claude Desktop 的 Carbon、Hydrogen、Neon 均通过真实文件与终端工具验收，三个测试会话均保存了自动标题。Neon 另观察到 61 个正文增量，在最终完成前持续到达。它不代表中午出现 404 后仍可用；配置步骤与局限见 [无插件原生链路验收](./docs/无插件原生链路验收.md)。
 
 **需要尝试 Chat 缓存时，可启用同步兼容桥。** 启用插件本身不会改动供应商端点；如果 Gemini 地址仍为 `https://apikey.casa/v1beta`，请求依然直连原站，插件即使已加载也不会处理它。恢复桥接后八轮长前缀请求的响应、插件诊断与 MagPie 统计一致，但这批没有可确认的缓存命中；恢复步骤与结果见 [启用、更新与缓存排查](./docs/启用更新与缓存排查.md)。
 

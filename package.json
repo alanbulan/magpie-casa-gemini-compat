@@ -1,6 +1,6 @@
 {
   "name": "magpie-casa-gemini-compat",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "仅面向 CASA Gemini 系列的 MagPie 全协议工具调用与前缀缓存兼容插件",
   "type": "module",
   "main": "./plugin.mjs",
@@ -13,6 +13,7 @@
     "probe:wire": "node scripts/probe-cache-wire.mjs",
     "smoke": "node scripts/smoke-magpie.mjs",
     "check:plugin": "node --test test/plugin.test.mjs",
+    "check:route": "node scripts/check-route.mjs",
     "audit:parameters": "node scripts/audit-parameters.mjs",
     "audit:schema": "node scripts/audit-schema.mjs",
     "audit:effort": "node scripts/audit-effort.mjs",

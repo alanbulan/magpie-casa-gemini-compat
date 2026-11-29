@@ -1,0 +1,289 @@
+{
+  "日期": "2026-11-29",
+  "宿主版本": "0.1.5063",
+  "插件运行版本": "0.2.6",
+  "故障时Carbon与Neon协议": "chat，绕过已启用的同步桥",
+  "修复": "仅将 CASA Carbon 的模型 API 改为 gemini，经已安装插件访问 CASA Chat 同步接口",
+  "原站Carbon流式": {
+    "场景": "CASA Chat 流式",
+    "模型": "gemini-4-carbon",
+    "HTTP状态": 200,
+    "收到结束事件": true,
+    "通过": false,
+    "毫秒": 3397,
+    "调用": [
+      {
+        "name": "Read",
+        "args": "{}",
+        "JSON有效": true,
+        "参数": {}
+      },
+      {
+        "name": "tool",
+        "args": "{\"file_path\":\"/tmp/audit-a.json\"}",
+        "JSON有效": true,
+        "参数": {
+          "file_path": "/tmp/audit-a.json"
+        }
+      },
+      {
+        "name": "Read",
+        "args": "{}",
+        "JSON有效": true,
+        "参数": {}
+      },
+      {
+        "name": "tool",
+        "args": "{\"file_path\":\"/tmp/audit-b.json\"}",
+        "JSON有效": true,
+        "参数": {
+          "file_path": "/tmp/audit-b.json"
+        }
+      },
+      {
+        "name": "Read",
+        "args": "{}",
+        "JSON有效": true,
+        "参数": {}
+      },
+      {
+        "name": "tool",
+        "args": "{\"file_path\":\"/tmp/audit-c.json\"}",
+        "JSON有效": true,
+        "参数": {
+          "file_path": "/tmp/audit-c.json"
+        }
+      }
+    ],
+    "结论": "一次 Read 被拆为 Read({}) 与未声明的 tool(实际参数)，HTTP 200 不能表示工具可执行。"
+  },
+  "Neon直连": [
+    {
+      "场景": "gemini-4-neon-Chat",
+      "时间": "2026-11-29T04:26:37.282Z",
+      "HTTP": 404,
+      "错误": "{\"error\":{\"message\":\"Resource not found\",\"type\":\"not_found_error\"}}",
+      "毫秒": 8803
+    },
+    {
+      "场景": "gemini-4-neon-Gemini",
+      "时间": "2026-11-29T04:26:37.282Z",
+      "HTTP": 404,
+      "错误": "{\"error\":{\"code\":404,\"message\":\"Model \\\"gemini-4-neon\\\" is not supported by any configured account in this group\",\"status\":\"NOT_FOUND\"}}",
+      "毫秒": 8803
+    },
+    {
+      "场景": "Neon 官方列表中的 xhigh 别名探测",
+      "模型": "gemini-4-neon-xhigh",
+      "HTTP": 404,
+      "响应": "{\"error\":{\"message\":\"Resource not found\",\"type\":\"not_found_error\"}}",
+      "毫秒": 473
+    }
+  ],
+  "Neon模型列表仍包含": true,
+  "Neon边界": "Chat、Gemini 原生、xhigh 别名均返回 404；原生报当前账户组没有支持该模型的账户。未换模型、供应商或密钥。",
+  "ClaudeDesktop": {
+    "日期": "2026-11-29",
+    "模型": [
+      "casa/gemini-4-carbon"
+    ],
+    "新建合成验收会话": true,
+    "自动标题": "Carbon 同步桥修复验收",
+    "工具调用": [
+      {
+        "工具": "Read",
+        "参数字段": [
+          "file_path"
+        ]
+      },
+      {
+        "工具": "Read",
+        "参数字段": [
+          "file_path"
+        ]
+      },
+      {
+        "工具": "Read",
+        "参数字段": [
+          "file_path"
+        ]
+      },
+      {
+        "工具": "Edit",
+        "参数字段": [
+          "file_path",
+          "new_string",
+          "old_string",
+          "replace_all"
+        ]
+      },
+      {
+        "工具": "Bash",
+        "参数字段": [
+          "command",
+          "description"
+        ]
+      },
+      {
+        "工具": "Write",
+        "参数字段": [
+          "content",
+          "file_path"
+        ]
+      },
+      {
+        "工具": "Read",
+        "参数字段": [
+          "file_path"
+        ]
+      },
+      {
+        "工具": "mcp__ccd_turn__wrap_up",
+        "参数字段": [
+          "recap"
+        ]
+      }
+    ],
+    "工具错误数": 0,
+    "文件结果验证": true,
+    "独立运行验证通过": true,
+    "总和": 817,
+    "完成标记": "CARBON_DESKTOP_OK 817",
+    "宿主版本": "0.1.5063",
+    "插件版本": "0.2.6",
+    "模式": "Gemini 入口 → 已安装插件 → CASA Chat 同步整包"
+  },
+  "CodexCLI": {
+    "模型": "gemini-4-carbon",
+    "档位": "high",
+    "CLI版本": "codex-cli 0.172.0",
+    "退出码": 0,
+    "超时": false,
+    "总毫秒": 34388,
+    "命令执行数": 3,
+    "文件修改事件数": 2,
+    "命令成功数": 3,
+    "实际文件内容正确": true,
+    "实际验证成功": true,
+    "最终答复正确": true,
+    "CLI错误": [],
+    "请求": [
+      {
+        "序号": 1,
+        "HTTP状态": 200,
+        "完成状态": "response.completed",
+        "工具完成数": 1,
+        "总毫秒": 5336
+      },
+      {
+        "序号": 2,
+        "HTTP状态": 200,
+        "完成状态": "response.completed",
+        "工具完成数": 1,
+        "总毫秒": 5589
+      },
+      {
+        "序号": 3,
+        "HTTP状态": 200,
+        "完成状态": "response.completed",
+        "工具完成数": 1,
+        "总毫秒": 4533
+      },
+      {
+        "序号": 4,
+        "HTTP状态": 200,
+        "完成状态": "response.completed",
+        "工具完成数": 1,
+        "总毫秒": 4315
+      },
+      {
+        "序号": 5,
+        "HTTP状态": 200,
+        "完成状态": "response.completed",
+        "工具完成数": 1,
+        "总毫秒": 4282
+      },
+      {
+        "序号": 6,
+        "HTTP状态": 200,
+        "完成状态": "response.completed",
+        "工具完成数": 0,
+        "总毫秒": 4612
+      }
+    ]
+  },
+  "Codex截图问题": "会话记录中的异常英文属于可见 commentary；本次同步桥 CLI 测试只有最终成功标记，没有复现。没有按自然语言猜测删正文。",
+  "真实工具定义测试": {
+    "引擎同步": {
+      "工具总数": 35,
+      "档位": "high",
+      "结果": "通过",
+      "两轮调用与回传": true
+    },
+    "宿主同步桥": {
+      "工具总数": 35,
+      "档位": "high",
+      "结果": "通过",
+      "两轮调用与回传": true
+    }
+  },
+  "本次CLI缓存观察": {
+    "明细": [
+      {
+        "raw_prompt_tokens": 13953,
+        "cached_tokens": 0,
+        "reported_cached_tokens": null,
+        "cache_evidence": "unknown",
+        "track": "sync",
+        "finish_reason": "tool_calls"
+      },
+      {
+        "raw_prompt_tokens": 659,
+        "cached_tokens": 13522,
+        "reported_cached_tokens": null,
+        "cache_evidence": "estimated",
+        "track": "sync",
+        "finish_reason": "tool_calls"
+      },
+      {
+        "raw_prompt_tokens": 512,
+        "cached_tokens": 13795,
+        "reported_cached_tokens": null,
+        "cache_evidence": "estimated",
+        "track": "sync",
+        "finish_reason": "tool_calls"
+      },
+      {
+        "raw_prompt_tokens": 379,
+        "cached_tokens": 14052,
+        "reported_cached_tokens": null,
+        "cache_evidence": "estimated",
+        "track": "sync",
+        "finish_reason": "tool_calls"
+      },
+      {
+        "raw_prompt_tokens": 222,
+        "cached_tokens": 14326,
+        "reported_cached_tokens": null,
+        "cache_evidence": "estimated",
+        "track": "sync",
+        "finish_reason": "tool_calls"
+      },
+      {
+        "raw_prompt_tokens": 465,
+        "cached_tokens": 14295,
+        "reported_cached_tokens": null,
+        "cache_evidence": "estimated",
+        "track": "sync",
+        "finish_reason": "stop"
+      }
+    ],
+    "边界": "后续原始输入降至尾部量，插件估算命中；上游未返回明确缓存字段，本轮没有核对账单，不能当作精确折扣。"
+  },
+  "离线回归": "新增四协议流式拆分用例：只输出错误，不发空参数或未声明工具，不伪造完成。",
+  "运行代码修改": "0.2.7 增加只读路由状态检查与中文提示；不改模型内容、工具转换或缓存校准。",
+  "离线测试": {
+    "Node全部": 133,
+    "Bun重点": 44
+  }
+}

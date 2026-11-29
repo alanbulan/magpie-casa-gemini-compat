@@ -3,8 +3,12 @@ import { sourceProvider } from './lib/config.mjs';
 
 const protocols = { responses: '@ai-sdk/openai', chat: '@ai-sdk/openai-compatible', anthropic: '@ai-sdk/anthropic', gemini: '@ai-sdk/google' };
 
-export default async function CasaToolCompat(_input, options = {}) {
-  const { gateway, config: configuration, configDir } = await runtime(options);
+export default async function CasaToolCompat(input, options = {}) {
+  const { gateway, config: configuration, configDir, routes } = await runtime(options);
+  if (routes) {
+    if (typeof input?.client?.tui?.showToast === 'function') routes.notify = message => input.client.tui.showToast({ body: { title: 'CASA Gemini 兼容桥未接入', message, variant: 'warning' } });
+    await routes.inspect();
+  }
   // 原供应商模式不注册第二个厂商。旧入口仅供显式回滚或独立协议验收。
   if (!options.legacyProvider) return {};
   const sourceId = configuration.sourceProvider;

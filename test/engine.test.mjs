@@ -93,6 +93,25 @@ test('CASA 拆分异常调用不产生可执行输出', async () => {
   const events = frames(await (await g.handle(makeRequest('responses', requestBody('responses', true)))).text());
   assert.equal(events.length, 1); assert.equal(events[0].type, 'error');
 });
+for (const protocol of ['responses', 'chat', 'anthropic', 'gemini']) test(`${protocol}: CASA 流式把名称和参数拆成两个调用时拒绝输出工具`, async () => {
+  // 2026-11-29 原站复现：合法工具空参数，紧接未声明的 tool 携带实际参数。
+  const config = await loadConfig(); config.channels[0].track = 'stream'; config.channels[0].streamVerified = true;
+  const calls = [
+    { index: 0, id: '名称调用', function: { name: 'echo', arguments: '' } },
+    { index: 0, function: { arguments: '{}' } },
+    { index: 1, id: '参数调用', function: { name: 'tool', arguments: '' } },
+    { index: 1, function: { arguments: '{"payload":"hello"}' } },
+  ];
+  const payload = calls.map(call => sse('', { choices: [{ index: 0, delta: { tool_calls: [call] } }] })).join('')
+    + sse('', { choices: [{ index: 0, delta: {}, finish_reason: 'tool_calls' }], usage: { prompt_tokens: 1000, completion_tokens: 20 } })
+    + 'data: [DONE]\n\n';
+  const g = await gateway(async () => new Response(payload, { headers: { 'content-type': 'text/event-stream' } }), config);
+  const body = requestBody(protocol, true); body._stream = true;
+  const events = frames(await (await g.handle(makeRequest(protocol, body))).text());
+  // 首条业务帧之前已校验失败；不输出空参数工具、猜测合并或伪造完成。
+  assert.equal(events.length, 1);
+  assert.ok(events[0].type === 'error' || events[0].error);
+});
 test('配置拒绝未验收轨道 B、未知字段或无效边界', async () => {
   const cfg = await loadConfig(); assert.throws(() => validateConfig({ ...cfg, unexpected: true }), /配置无效/);
   cfg.channels[0].track = 'stream'; assert.throws(() => validateConfig(cfg), /验收/);
