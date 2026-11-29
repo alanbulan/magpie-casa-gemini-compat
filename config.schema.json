@@ -249,8 +249,8 @@
             "enum": ["same", "sync"]
           },
           "streamToolMode": {
-            "description": "json_sequence 仅恢复同一 index 中、按流片段边界完整闭合且逐个通过 Schema 的不同 JSON 对象。strict 或省略时拒绝该非标准编码；不跨调用 ID 合并，不修补截断参数。",
-            "enum": ["strict", "json_sequence"]
+            "description": "casa 在 json_sequence 基础上兼容已验证的相邻成对编码：声明名称/空对象紧接未声明字面名称 tool/完整参数；必须显式连续索引、唯一 ID、无交错或签名，空对象不符合原 Schema 且完整参数符合。json_sequence 仅恢复同一 index 的完整对象序列；strict 或省略时拒绝非标准编码。均不补写截断参数、不改写命令。",
+            "enum": ["strict", "json_sequence", "casa"]
           },
           "stickyUser": {
             "type": "boolean"

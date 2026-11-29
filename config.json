@@ -32,7 +32,7 @@
       "trimRetries": 1,
       "toolCallRetries": 1,
       "toolRetryTrack": "sync",
-      "streamToolMode": "json_sequence",
+      "streamToolMode": "casa",
       "stickyUser": true,
       "keyNameByModel": [
         {

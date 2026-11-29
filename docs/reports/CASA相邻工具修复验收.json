@@ -1,0 +1,1081 @@
+{
+  "日期": "2026-11-29",
+  "版本": "0.3.3",
+  "范围": "仅合成内容和合成工具结果；没有执行模型返回的命令",
+  "工具矩阵": [
+    {
+      "场景组": "Carbon四协议",
+      "请求数": 46,
+      "通过": 22,
+      "总数": 24,
+      "明细": [
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "responses",
+          "场景": "Write缺参",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": []
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "responses",
+          "场景": "Write缺参",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "responses",
+          "场景": "同名并行",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "tool_index": 0,
+              "restored_calls": 3
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "responses",
+          "场景": "同名并行",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "tool_index": 0,
+              "restored_calls": 3
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "responses",
+          "场景": "异名并行",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 2,
+              "parameter_index": 3,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "responses",
+          "场景": "异名并行",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": []
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "chat",
+          "场景": "Write缺参",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "chat",
+          "场景": "Write缺参",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "chat",
+          "场景": "同名并行",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 2,
+              "parameter_index": 3,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 4,
+              "parameter_index": 5,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "chat",
+          "场景": "同名并行",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 2,
+              "parameter_index": 3,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 4,
+              "parameter_index": 5,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "chat",
+          "场景": "异名并行",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 2,
+              "parameter_index": 3,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "chat",
+          "场景": "异名并行",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 2,
+              "parameter_index": 3,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "anthropic",
+          "场景": "Write缺参",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": []
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "anthropic",
+          "场景": "Write缺参",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": []
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "anthropic",
+          "场景": "同名并行",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 2,
+              "parameter_index": 3,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 4,
+              "parameter_index": 5,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "anthropic",
+          "场景": "同名并行",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 2,
+              "parameter_index": 3,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 4,
+              "parameter_index": 5,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "anthropic",
+          "场景": "异名并行",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": []
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "anthropic",
+          "场景": "异名并行",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 2,
+              "parameter_index": 3,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "gemini",
+          "场景": "Write缺参",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": []
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "gemini",
+          "场景": "Write缺参",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "gemini",
+          "场景": "同名并行",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 2,
+              "parameter_index": 3,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 4,
+              "parameter_index": 5,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "gemini",
+          "场景": "同名并行",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "tool_index": 0,
+              "restored_calls": 3
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "gemini",
+          "场景": "异名并行",
+          "样本": 1,
+          "结果": "失败",
+          "错误": "调用数量错误\n\n0 !== 2\n",
+          "上游请求数": 1,
+          "恢复": []
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "gemini",
+          "场景": "异名并行",
+          "样本": 2,
+          "结果": "失败",
+          "错误": "调用数量错误\n\n0 !== 2\n",
+          "上游请求数": 1,
+          "恢复": []
+        }
+      ]
+    },
+    {
+      "场景组": "Gemini异名复核",
+      "请求数": 4,
+      "通过": 2,
+      "总数": 2,
+      "明细": [
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "gemini",
+          "场景": "异名并行",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 2,
+              "parameter_index": 3,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "gemini",
+          "场景": "异名并行",
+          "样本": 2,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            },
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 2,
+              "parameter_index": 3,
+              "restored_calls": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "场景组": "长参数",
+      "请求数": 4,
+      "通过": 2,
+      "总数": 2,
+      "明细": [
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "anthropic",
+          "场景": "长Write",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-carbon",
+          "协议": "gemini",
+          "场景": "长Write",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "kind": "casa_adjacent_pair",
+              "tool_index": 0,
+              "parameter_index": 1,
+              "restored_calls": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "场景组": "Hydrogen兼容回归",
+      "请求数": 7,
+      "通过": 3,
+      "总数": 4,
+      "明细": [
+        {
+          "模型": "gemini-4-hydrogen",
+          "协议": "anthropic",
+          "场景": "Write缺参",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": []
+        },
+        {
+          "模型": "gemini-4-hydrogen",
+          "协议": "anthropic",
+          "场景": "同名并行",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "tool_index": 0,
+              "restored_calls": 3
+            }
+          ]
+        },
+        {
+          "模型": "gemini-4-hydrogen",
+          "协议": "gemini",
+          "场景": "Write缺参",
+          "样本": 1,
+          "结果": "失败",
+          "错误": "调用数量错误\n\n0 !== 1\n",
+          "上游请求数": 1,
+          "恢复": []
+        },
+        {
+          "模型": "gemini-4-hydrogen",
+          "协议": "gemini",
+          "场景": "同名并行",
+          "样本": 1,
+          "结果": "通过",
+          "上游请求数": 2,
+          "恢复": [
+            {
+              "tool_index": 0,
+              "restored_calls": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "大前缀计量": [
+    {
+      "组": "同步写同步读",
+      "轮次": 1,
+      "流式": false,
+      "HTTP": 200,
+      "结束原因": "stop",
+      "响应计数": {
+        "prompt_tokens": 38969,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 7,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 38976,
+        "magpie_cache_unknown": true
+      },
+      "诊断": {
+        "raw_prompt_tokens": 38969,
+        "reported_cached_tokens": null,
+        "total_input_tokens": 38969,
+        "cached_tokens": 0,
+        "uncached_tail_tokens": 38969,
+        "cache_status": "COLD_START",
+        "cache_evidence": "unknown",
+        "lcp_ratio": 0,
+        "output_tokens": 7,
+        "track": "sync"
+      },
+      "答复": "好。",
+      "计量一致": true,
+      "毫秒": 6453
+    },
+    {
+      "组": "同步写同步读",
+      "轮次": 2,
+      "流式": false,
+      "HTTP": 200,
+      "结束原因": "stop",
+      "响应计数": {
+        "prompt_tokens": 38969,
+        "prompt_tokens_details": {
+          "cached_tokens": 33744
+        },
+        "completion_tokens": 6,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 38975
+      },
+      "诊断": {
+        "raw_prompt_tokens": 5225,
+        "reported_cached_tokens": null,
+        "total_input_tokens": 38969,
+        "cached_tokens": 33744,
+        "uncached_tail_tokens": 5225,
+        "cache_status": "HIT",
+        "cache_evidence": "estimated",
+        "lcp_ratio": 1,
+        "output_tokens": 6,
+        "track": "sync"
+      },
+      "答复": "好。",
+      "计量一致": true,
+      "毫秒": 5786
+    },
+    {
+      "组": "同步写同步读",
+      "轮次": 3,
+      "流式": false,
+      "HTTP": 200,
+      "结束原因": "stop",
+      "响应计数": {
+        "prompt_tokens": 39045,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 5,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 39050,
+        "magpie_cache_unknown": true
+      },
+      "诊断": {
+        "raw_prompt_tokens": 39045,
+        "reported_cached_tokens": null,
+        "total_input_tokens": 39045,
+        "cached_tokens": 0,
+        "uncached_tail_tokens": 39045,
+        "cache_status": "MISS_UPSTREAM_OR_TTL",
+        "cache_evidence": "unknown",
+        "lcp_ratio": 1,
+        "output_tokens": 5,
+        "track": "sync"
+      },
+      "答复": "好",
+      "计量一致": true,
+      "毫秒": 24084
+    },
+    {
+      "组": "同步写流式读",
+      "轮次": 1,
+      "流式": false,
+      "HTTP": 200,
+      "结束原因": "stop",
+      "响应计数": {
+        "prompt_tokens": 35119,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 3,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 35122,
+        "magpie_cache_unknown": true
+      },
+      "诊断": {
+        "raw_prompt_tokens": 35119,
+        "reported_cached_tokens": null,
+        "total_input_tokens": 35119,
+        "cached_tokens": 0,
+        "uncached_tail_tokens": 35119,
+        "cache_status": "COLD_START",
+        "cache_evidence": "unknown",
+        "lcp_ratio": 0,
+        "output_tokens": 3,
+        "track": "sync"
+      },
+      "答复": "好",
+      "计量一致": true,
+      "毫秒": 6194
+    },
+    {
+      "组": "同步写流式读",
+      "轮次": 2,
+      "流式": true,
+      "HTTP": 200,
+      "结束原因": "stop",
+      "响应计数": {
+        "prompt_tokens": 5225,
+        "prompt_tokens_details": {
+          "cached_tokens": 3173
+        },
+        "completion_tokens": 31,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5256
+      },
+      "诊断": {
+        "raw_prompt_tokens": 5225,
+        "reported_cached_tokens": 3173,
+        "total_input_tokens": 5225,
+        "cached_tokens": 3173,
+        "uncached_tail_tokens": 2052,
+        "cache_status": "HIT",
+        "cache_evidence": "reported",
+        "lcp_ratio": 0.9999561377858355,
+        "output_tokens": 31,
+        "track": "stream"
+      },
+      "答复": "好。",
+      "计量一致": true,
+      "毫秒": 4688
+    },
+    {
+      "组": "同步写流式读",
+      "轮次": 3,
+      "流式": true,
+      "HTTP": 200,
+      "结束原因": "stop",
+      "响应计数": {
+        "prompt_tokens": 38966,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 7,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 38973,
+        "magpie_cache_unknown": true
+      },
+      "诊断": {
+        "raw_prompt_tokens": 38966,
+        "reported_cached_tokens": null,
+        "total_input_tokens": 38966,
+        "cached_tokens": 0,
+        "uncached_tail_tokens": 38966,
+        "cache_status": "MISS_UPSTREAM_OR_TTL",
+        "cache_evidence": "unknown",
+        "lcp_ratio": 1,
+        "output_tokens": 7,
+        "track": "stream"
+      },
+      "答复": "好。",
+      "计量一致": true,
+      "毫秒": 7857
+    },
+    {
+      "组": "流式写流式读",
+      "轮次": 1,
+      "流式": true,
+      "HTTP": 200,
+      "结束原因": "stop",
+      "响应计数": {
+        "prompt_tokens": 35122,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 66,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 35188,
+        "magpie_cache_unknown": true
+      },
+      "诊断": {
+        "raw_prompt_tokens": 35122,
+        "reported_cached_tokens": null,
+        "total_input_tokens": 35122,
+        "cached_tokens": 0,
+        "uncached_tail_tokens": 35122,
+        "cache_status": "COLD_START",
+        "cache_evidence": "unknown",
+        "lcp_ratio": 0,
+        "output_tokens": 66,
+        "track": "stream"
+      },
+      "答复": "好",
+      "计量一致": true,
+      "毫秒": 9459
+    },
+    {
+      "组": "流式写流式读",
+      "轮次": 2,
+      "流式": true,
+      "HTTP": 200,
+      "结束原因": "stop",
+      "响应计数": {
+        "prompt_tokens": 52889,
+        "prompt_tokens_details": {
+          "cached_tokens": 8566
+        },
+        "completion_tokens": 34,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 52923
+      },
+      "诊断": {
+        "raw_prompt_tokens": 52889,
+        "reported_cached_tokens": 8566,
+        "total_input_tokens": 52889,
+        "cached_tokens": 8566,
+        "uncached_tail_tokens": 44323,
+        "cache_status": "HIT",
+        "cache_evidence": "reported",
+        "lcp_ratio": 1,
+        "output_tokens": 34,
+        "track": "stream"
+      },
+      "答复": "好。",
+      "计量一致": true,
+      "毫秒": 6322
+    },
+    {
+      "组": "流式写流式读",
+      "轮次": 3,
+      "流式": true,
+      "HTTP": 200,
+      "结束原因": "stop",
+      "响应计数": {
+        "prompt_tokens": 38965,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 7,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 38972,
+        "magpie_cache_unknown": true
+      },
+      "诊断": {
+        "raw_prompt_tokens": 38965,
+        "reported_cached_tokens": null,
+        "total_input_tokens": 38965,
+        "cached_tokens": 0,
+        "uncached_tail_tokens": 38965,
+        "cache_status": "MISS_UPSTREAM_OR_TTL",
+        "cache_evidence": "unknown",
+        "lcp_ratio": 1,
+        "output_tokens": 7,
+        "track": "stream"
+      },
+      "答复": "好。",
+      "计量一致": true,
+      "毫秒": 6698
+    }
+  ],
+  "原生签名": [
+    {
+      "模型": "gemini-4-carbon",
+      "轮次": 1,
+      "档位": "high",
+      "HTTP": 200,
+      "签名长度": [],
+      "用量": {
+        "promptTokenCount": 58,
+        "toolUsePromptTokenCount": 0,
+        "candidatesTokenCount": 18,
+        "totalTokenCount": 76,
+        "thoughtsTokenCount": 0,
+        "cachedContentTokenCount": 0,
+        "promptTokensDetails": null,
+        "toolUsePromptTokensDetails": null,
+        "candidatesTokensDetails": null
+      },
+      "结束原因": "STOP",
+      "工具数": 1,
+      "工具签名保留": null,
+      "毫秒": 14672
+    },
+    {
+      "模型": "gemini-4-carbon",
+      "轮次": 2,
+      "档位": "high",
+      "HTTP": 200,
+      "签名长度": [],
+      "用量": {
+        "promptTokenCount": 152,
+        "toolUsePromptTokenCount": 0,
+        "candidatesTokenCount": 7,
+        "totalTokenCount": 159,
+        "thoughtsTokenCount": 0,
+        "cachedContentTokenCount": 0,
+        "promptTokensDetails": null,
+        "toolUsePromptTokensDetails": null,
+        "candidatesTokensDetails": null
+      },
+      "结束原因": "STOP",
+      "工具数": 0,
+      "答案匹配": true,
+      "毫秒": 5357
+    },
+    {
+      "模型": "gemini-4-hydrogen",
+      "轮次": 1,
+      "档位": "high",
+      "HTTP": 200,
+      "签名长度": [],
+      "用量": {
+        "promptTokenCount": 108,
+        "toolUsePromptTokenCount": 0,
+        "candidatesTokenCount": 67,
+        "totalTokenCount": 175,
+        "thoughtsTokenCount": 0,
+        "cachedContentTokenCount": 0,
+        "promptTokensDetails": null,
+        "toolUsePromptTokensDetails": null,
+        "candidatesTokensDetails": null
+      },
+      "结束原因": "STOP",
+      "工具数": 1,
+      "工具签名保留": null,
+      "毫秒": 19750
+    },
+    {
+      "模型": "gemini-4-hydrogen",
+      "轮次": 2,
+      "档位": "high",
+      "HTTP": 200,
+      "签名长度": [],
+      "用量": {
+        "promptTokenCount": 198,
+        "toolUsePromptTokenCount": 0,
+        "candidatesTokenCount": 24,
+        "totalTokenCount": 222,
+        "thoughtsTokenCount": 0,
+        "cachedContentTokenCount": 0,
+        "promptTokensDetails": null,
+        "toolUsePromptTokensDetails": null,
+        "candidatesTokensDetails": null
+      },
+      "结束原因": "STOP",
+      "工具数": 0,
+      "答案匹配": true,
+      "毫秒": 25698
+    }
+  ],
+  "修复前对照": [
+    {
+      "模型": "gemini-4-carbon",
+      "场景": "单工具",
+      "尝试": [
+        {
+          "流式": true,
+          "HTTP": 200,
+          "错误": "schema_mismatch",
+          "毫秒": 9820
+        },
+        {
+          "流式": false,
+          "HTTP": 200,
+          "工具校验": "通过",
+          "毫秒": 6246
+        }
+      ]
+    },
+    {
+      "模型": "gemini-4-carbon",
+      "场景": "同名并行",
+      "尝试": [
+        {
+          "流式": true,
+          "HTTP": 200,
+          "错误": "schema_mismatch",
+          "毫秒": 9795
+        },
+        {
+          "流式": false,
+          "HTTP": 200,
+          "工具校验": "通过",
+          "毫秒": 4290
+        }
+      ]
+    },
+    {
+      "模型": "gemini-4-carbon",
+      "场景": "异名工具",
+      "尝试": [
+        {
+          "流式": true,
+          "HTTP": 200,
+          "错误": "schema_mismatch",
+          "毫秒": 10440
+        },
+        {
+          "流式": false,
+          "HTTP": 200,
+          "工具校验": "通过",
+          "毫秒": 4743
+        }
+      ]
+    },
+    {
+      "模型": "gemini-4-hydrogen",
+      "场景": "单工具",
+      "尝试": [
+        {
+          "流式": true,
+          "HTTP": 200,
+          "工具校验": "通过",
+          "毫秒": 10653
+        },
+        {
+          "流式": false,
+          "HTTP": 200,
+          "工具校验": "通过",
+          "毫秒": 67892
+        }
+      ]
+    },
+    {
+      "模型": "gemini-4-hydrogen",
+      "场景": "同名并行",
+      "尝试": [
+        {
+          "流式": true,
+          "HTTP": 200,
+          "工具校验": "通过",
+          "毫秒": 6802
+        },
+        {
+          "流式": false,
+          "HTTP": 200,
+          "工具校验": "通过",
+          "毫秒": 4624
+        }
+      ]
+    },
+    {
+      "模型": "gemini-4-hydrogen",
+      "场景": "异名工具",
+      "尝试": [
+        {
+          "流式": true,
+          "HTTP": 200,
+          "工具校验": "通过",
+          "毫秒": 9015
+        },
+        {
+          "流式": false,
+          "错误": "The operation was aborted due to timeout",
+          "毫秒": 90003
+        }
+      ]
+    }
+  ],
+  "上游请求总数": 86,
+  "结论": {
+    "恢复": "触发已验证相邻配对或同索引序列时，保持真流式并在同一请求内恢复；参数未改写。",
+    "模型失败": "Carbon 首批两组仅答 OK；单独复核通过。Hydrogen 一组未调用工具；不编造工具、不掩盖失败。",
+    "缓存": "存在显式缓存命中和估算命中，但相同前缀也有未命中；只确认返回字段，不声称核对上游扣费。",
+    "签名": "原生 high 双轮完成，仍未收到签名；离线保留测试通过但不能称线上签名验收。"
+  }
+}
