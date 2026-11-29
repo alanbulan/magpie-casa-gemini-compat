@@ -36,6 +36,14 @@ Node 与 Bun 全套离线回归各 276 项通过，打包检查通过。真实�
 
 真实四协议工具双轮验收可运行 `node scripts/audit-provider-metadata.mjs`。默认使用候选引擎并发出付费上游请求，不监听端口、不改宿主路由、不执行工具；只发送合成资料。报告对签名、续传状态做长度和哈希脱敏。可用 `CASA_PROTOCOLS` 选择协议、`CASA_AUDIT_MODEL` 选择 Gemini 模型、`CASA_REPORT_DIR` 指定私有报告目录。
 
+## 从 GitHub 更新后的宿主验收
+
+2026-11-29，用户在现有 MagPie 界面点击更新后，插件卡片显示 `v0.3.2 / 206cf58 / 已是最新`，回环桥的 `packageVersion` 为 `0.3.2`。安装来源为 GitHub，25 个运行文件与发布提交一致。通过现有网关的 Anthropic Messages 入口完成 Carbon 合成 `echo` 双轮：首轮输出完整工具参数，第二轮接收工具结果并回复预期标记。此项是协议层验收，没有声称完成新的 Claude Desktop 界面验收。
+
+该闭环实际发出 3 次上游请求：首轮流式工具缺参，首业务帧前同步重试一次；第二轮直接使用流式。两轮成功响应的输入、输出和缓存字段与插件诊断、MagPie 原生账本一致，归属仍为 `casa` 的 `gemini` 账户。失败尝试的用量保存在诊断 `discarded_usage` 中，不计入成功响应的上下文用量；本次未核对上游账单，因此不能将客户端用量当作包含重试的实际扣费总量。两轮缓存字段为 0，本次短请求不构成缓存折扣验收，也未收到思考签名。
+
+宿主配置在验收前后保持一致：Carbon、Hydrogen 接入插件桥，Neon 保持原 Chat 路由。候选验收 18 次加安装后 3 次，共 21 次上游请求；各场景的通过与失败边界见脱敏报告。
+
 ## 官方依据
 
 - [Google 思考签名](https://aistudio.google.com/docs/thought-signatures?generate-content=true)
