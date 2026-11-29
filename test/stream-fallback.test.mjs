@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import { gateway, completion, requestBody, makeRequest, frames } from './helpers.mjs';
 import { loadConfig, validateConfig } from '../lib/config.mjs';
+// 此套专门验证关闭同名 JSON 兼容后的兜底边界。
+async function fallbackConfig() { const c = await loadConfig(); c.channels[0].streamToolMode = 'strict'; return c; }
 import { sse } from '../lib/util.mjs';
 
 // 真实上游形状：同名三次调用被错误编码为同一 index 的三个完整 JSON。
@@ -28,7 +30,7 @@ function withoutTransport(body) { const { stream, stream_options, ...rest } = bo
 
 for (const protocol of ['responses', 'chat', 'anthropic', 'gemini']) for (const stream of [false, true]) {
   test(`${protocol}/${stream ? 'SSE' : 'JSON'} 默认真流式异常仅回退一次同步，保留请求正文并交付三个独立工具`, async () => {
-    const cfg = await loadConfig(), sent = [], logs = []; cfg.heartbeatMs = 5;
+    const cfg = await fallbackConfig(), sent = [], logs = []; cfg.heartbeatMs = 5;
     assert.equal(cfg.channels[0].track, 'stream'); assert.equal(cfg.channels[0].streamVerified, true);
     assert.equal(cfg.channels[0].toolRetryTrack, 'sync');
     const g = await gateway(async (_url, init) => {
@@ -61,7 +63,7 @@ for (const protocol of ['responses', 'chat', 'anthropic', 'gemini']) for (const 
 }
 
 test('默认正文在上游完成前真实到达，下轮仍优先流式', async () => {
-  const cfg = await loadConfig(), sent = [], logs = [];
+  const cfg = await fallbackConfig(), sent = [], logs = [];
   let finish;
   const gate = new Promise(resolve => { finish = resolve; });
   const g = await gateway(async (_url, init) => {
@@ -91,7 +93,7 @@ test('默认正文在上游完成前真实到达，下轮仍优先流式', async
 });
 
 test('同步兜底也失败只发错误，不继续重试或写入会话', async () => {
-  const cfg = await loadConfig(); let count = 0; const logs = [];
+  const cfg = await fallbackConfig(); let count = 0; const logs = [];
   const g = await gateway(async () => {
     if (++count === 1) return brokenStream();
     const data = fixed(); data.choices[0].message.tool_calls[0].function.arguments = '{}'; return Response.json(data);
@@ -104,7 +106,7 @@ test('同步兜底也失败只发错误，不继续重试或写入会话', async
 
 test('默认真流式输出正文后不允许同步重放；取消同样禁止兜底', async () => {
   for (const cancelled of [false, true]) {
-    const cfg = await loadConfig(), abort = new AbortController(); let count = 0;
+    const cfg = await fallbackConfig(), abort = new AbortController(); let count = 0;
     const logs = [], prefix = cancelled ? '' : sse('', { choices: [{ index: 0, delta: { content: '已经显示' } }] });
     const g = await gateway(async () => { count++; return brokenStream(prefix); }, cfg, e => { logs.push(e); if (cancelled && e.event === 'tool_call_rejected') abort.abort(); });
     await (await g.handle(makeRequest('responses', requestBody('responses', true), abort.signal))).text();
@@ -115,7 +117,7 @@ test('默认真流式输出正文后不允许同步重放；取消同样禁止�
 
 test('旧配置未指定回退模式仍同轨重试，关闭重试同时关闭同步兜底', async () => {
   for (const mode of ['same', undefined, 'disabled']) {
-    const cfg = await loadConfig(), sent = [];
+    const cfg = await fallbackConfig(), sent = [];
     if (mode === undefined) delete cfg.channels[0].toolRetryTrack;
     else if (mode === 'disabled') cfg.channels[0].toolCallRetries = 0;
     else cfg.channels[0].toolRetryTrack = mode;
@@ -123,6 +125,6 @@ test('旧配置未指定回退模式仍同轨重试，关闭重试同时关闭�
     assert.equal((await g.handle(makeRequest('chat', requestBody('chat')))).status, 502);
     assert.deepEqual(sent, mode === 'disabled' ? [true] : [true, true]);
   }
-  const cfg = await loadConfig(); cfg.channels[0].toolRetryTrack = 'guess';
+  const cfg = await fallbackConfig(); cfg.channels[0].toolRetryTrack = 'guess';
   assert.throws(() => validateConfig(cfg), /配置无效/);
 });

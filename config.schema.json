@@ -248,6 +248,10 @@
             "description": "same 保留当前传输轨道，省略时沿用 same；sync 在流式工具异常且尚未输出业务帧时，将这一次工具重试回退为同步整包。只改变 stream/stream_options，不改变正文、工具、模型、档位或账户。",
             "enum": ["same", "sync"]
           },
+          "streamToolMode": {
+            "description": "json_sequence 仅恢复同一 index 中、按流片段边界完整闭合且逐个通过 Schema 的不同 JSON 对象。strict 或省略时拒绝该非标准编码；不跨调用 ID 合并，不修补截断参数。",
+            "enum": ["strict", "json_sequence"]
+          },
           "stickyUser": {
             "type": "boolean"
           },
