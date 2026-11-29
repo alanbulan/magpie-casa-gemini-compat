@@ -30,6 +30,7 @@
       "timeoutMs": 600000,
       "defaultMaxOutputTokens": 65536,
       "trimRetries": 1,
+      "toolCallRetries": 1,
       "stickyUser": true,
       "keyNameByModel": [
         {

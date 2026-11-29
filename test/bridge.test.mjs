@@ -10,6 +10,7 @@ import { gateway, completion } from './helpers.mjs';
 import { makeCredentialResolver } from '../lib/config.mjs';
 import plugin from '../plugin.mjs';
 import { onRequest } from '../gateway.mjs';
+import { PLUGIN_VERSION } from '../lib/package-info.mjs';
 
 test('原厂商桥只监听回环、只接受启用的 Gemini 账户，并传递选中账户', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'casa-bridge-')); t.after(() => rm(dir, { recursive: true, force: true }));
@@ -23,6 +24,8 @@ test('原厂商桥只监听回环、只接受启用的 Gemini 账户，并传递
   let context; const handle = g.handle.bind(g); g.handle = (req, c) => { context = c; return handle(req, c); };
   const server = await startBridge({ gateway: g, configDir: dir, port }); t.after(() => new Promise(resolve => { server.closeAllConnections(); server.close(resolve); }));
   assert.equal(server.address().address, '127.0.0.1');
+  const health = await (await fetch(`http://127.0.0.1:${port}/health`)).json();
+  assert.equal(health.packageVersion, PLUGIN_VERSION); assert.equal(health.version, '0.2.0');
   const url = `http://127.0.0.1:${port}/v1beta/models/gemini-test:generateContent`;
   const body = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '你好' }] }] });
   for (const key of ['', 'wrong', 'gpt-key', 'disabled']) { const r = await fetch(url, { method: 'POST', headers: { 'x-goog-api-key': key }, body }); assert.equal(r.status, 401); await r.text(); }

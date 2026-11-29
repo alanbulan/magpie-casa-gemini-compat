@@ -238,6 +238,12 @@
             "minimum": 0,
             "maximum": 3
           },
+          "toolCallRetries": {
+            "description": "工具调用结构异常时，首条业务帧前按相同请求与账户重试。省略为 1，设为 0 关闭；一次客户端请求在所有通道合计最多 1 次额外工具重试。",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
           "stickyUser": {
             "type": "boolean"
           },

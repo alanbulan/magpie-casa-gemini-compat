@@ -1,6 +1,6 @@
 {
   "name": "magpie-casa-gemini-compat",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "仅面向 CASA Gemini 系列的 MagPie 全协议工具调用与前缀缓存兼容插件",
   "type": "module",
   "main": "./plugin.mjs",
