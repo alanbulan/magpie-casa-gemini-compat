@@ -33,6 +33,14 @@ function measured(events, protocol) {
   if (protocol === 'gemini') return events.findLast(e => e.usageMetadata)?.usageMetadata;
   return events.findLast(e => e.usage)?.usage;
 }
+function streamedText(events, protocol) {
+  return events.map(e => {
+    if (protocol === 'responses') return e.type === 'response.output_text.delta' ? e.delta : '';
+    if (protocol === 'anthropic') return e.delta?.type === 'text_delta' ? e.delta.text : '';
+    if (protocol === 'gemini') return (e.candidates?.[0]?.content?.parts ?? []).filter(p => !p.thought).map(p => p.text ?? '').join('');
+    return e.choices?.[0]?.delta?.content ?? '';
+  }).join('');
+}
 await Promise.all(models.map(async model => {
   for (const protocol of ['responses', 'chat', 'anthropic', 'gemini']) {
     const started = Date.now();
@@ -81,8 +89,10 @@ await Promise.all(models.map(async model => {
       assert.equal(c.name, 'echo'); assert.equal(JSON.parse(c.arguments).payload, 'magpie-test-20261128');
       const second = await loader.fetch(url, { method: 'POST', headers: req.headers, body: JSON.stringify(next), signal: AbortSignal.timeout(240_000) });
       const secondText = await second.text();
-      assert.equal(second.status, 200); assert.equal(frames(secondText).some(e => e.type === 'error' || e.error), false);
-      assert.ok(secondText.includes('工具回传成功'));
+      const secondEvents = frames(secondText);
+      assert.equal(second.status, 200); assert.equal(secondEvents.some(e => e.type === 'error' || e.error), false);
+      // 真流式会将中文句子拆进多个 data 帧，必须拼接正文后核对。
+      assert.ok(streamedText(secondEvents, protocol).includes('工具回传成功'));
       const entry = { 模型: model, 协议: protocol, 结果: '通过', 工具名: c.name, 完整参数: JSON.parse(c.arguments), 工具回传: '通过', 毫秒: Date.now() - started, 首轮用量: measured(events, protocol), 续轮用量: measured(frames(secondText), protocol), 说明: native ? '本机 MagPie 原 CASA 路由真实验收' : '插件闭包真实上游验收' };
       results.push(entry); console.log(JSON.stringify(entry));
     } catch (error) { const entry = { 模型: model, 协议: protocol, 结果: '失败', 错误: error.message, 毫秒: Date.now() - started }; results.push(entry); console.log(JSON.stringify(entry)); }
