@@ -7,6 +7,8 @@ import assert from 'node:assert/strict';
 import { Gateway } from '../lib/engine.mjs';
 import { loadConfig, makeCredentialResolver } from '../lib/config.mjs';
 import { readSSE, hash } from '../lib/util.mjs';
+import { decodeRequest } from '../lib/adapters.mjs';
+import { normalize, fingerprint } from '../lib/prefix.mjs';
 const root = process.env.CASA_REPORT_DIR ?? `${homedir()}/Documents/Mac配置资料/CASA同名工具流式复测/${new Date().toISOString().replaceAll(':', '-')}`;
 const throughMagpie = process.env.CASA_PARALLEL_GATEWAY === '1';
 const configDir = `${process.env.XDG_CONFIG_HOME ?? `${homedir()}/.config`}/magpie`;
@@ -22,12 +24,12 @@ const models = process.env.CASA_STREAM_MODELS?.split(',') ?? ['gemini-4-carbon']
 const protocols = process.env.CASA_PROTOCOLS?.split(',') ?? ['anthropic', 'responses', 'chat', 'gemini'];
 if (models.some(m => !/^gemini-[\w.-]+$/.test(m))) throw Error('仅允许 Gemini 模型');
 if (protocols.some(p => !['anthropic', 'responses', 'chat', 'gemini'].includes(p))) throw Error('入口协议无效');
-async function newDiagnostics(offset, key) {
+async function newDiagnostics(offset, keys) {
   const f = await open(`${configDir}/plugin-work/casa-gemini-compat/diagnostics.jsonl`, 'r');
   try {
     const size = Math.max(0, (await f.stat()).size - offset), b = Buffer.alloc(size);
     await f.read(b, 0, size, offset);
-    return b.toString().split('\n').flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } }).filter(e => e.session_fingerprint === key);
+    return b.toString().split('\n').flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } }).filter(e => keys.includes(e.session_fingerprint));
   } finally { await f.close(); }
 }
 await mkdir(root, { recursive: true, mode: 0o700 });
@@ -69,27 +71,30 @@ for (const model of models) {
     return res;
   } }).init();
   function body(protocol) {
+    const casePrompt = `${prompt}\n测试编号：${session}`;
     const common = { model, stream: true };
-    if (protocol === 'responses') return { ...common, input: [{ role: 'user', content: prompt }], tools: [{ type:'function', ...func }], tool_choice: 'auto', parallel_tool_calls: true, max_output_tokens: 2048, reasoning: { effort: 'high' } };
-    if (protocol === 'anthropic') return { ...common, max_tokens:2048, output_config:{effort:'high'}, thinking:{type:'adaptive'}, tools:[{name:func.name,description:func.description,input_schema:schema}],tool_choice:{type:'auto'},messages:[{role:'user',content:prompt}] };
-    if (protocol === 'gemini') return { contents:[{role:'user',parts:[{text:prompt}]}],tools:[{functionDeclarations:[func]}],toolConfig:{functionCallingConfig:{mode:'AUTO'}},generationConfig:{maxOutputTokens:2048,thinkingConfig:{thinkingLevel:'high'}} };
-    return { ...common, messages:[{role:'user',content:prompt}],tools:[{type:'function',function:func}],tool_choice:'auto',parallel_tool_calls:true,max_tokens:2048,reasoning_effort:'high'};
+    if (protocol === 'responses') return { ...common, input: [{ role: 'user', content: casePrompt }], tools: [{ type:'function', ...func }], tool_choice: 'auto', parallel_tool_calls: true, max_output_tokens: 2048, reasoning: { effort: 'high' } };
+    if (protocol === 'anthropic') return { ...common, max_tokens:2048, output_config:{effort:'high'}, thinking:{type:'adaptive'}, tools:[{name:func.name,description:func.description,input_schema:schema}],tool_choice:{type:'auto'},messages:[{role:'user',content:casePrompt}] };
+    if (protocol === 'gemini') return { contents:[{role:'user',parts:[{text:casePrompt}]}],tools:[{functionDeclarations:[func]}],toolConfig:{functionCallingConfig:{mode:'AUTO'}},generationConfig:{maxOutputTokens:2048,thinkingConfig:{thinkingLevel:'high'}} };
+    return { ...common, messages:[{role:'user',content:casePrompt}],tools:[{type:'function',function:func}],tool_choice:'auto',parallel_tool_calls:true,max_tokens:2048,reasoning_effort:'high'};
   }
   async function ask(protocol, b) {
     const path = { responses:'/v1/responses',anthropic:'/v1/messages',chat:'/v1/chat/completions',gemini:`/v1beta/models/${model}:streamGenerateContent?alt=sse` }[protocol];
     const start = Date.now(), first = upstream.length, diag = logs.length;
     const headers = { 'content-type': 'application/json', 'x-session-id': session, 'x-magpie-session': session };
-    let res, offset, key;
+    let res, offset, keys;
     if (throughMagpie) {
       offset = await stat(`${configDir}/plugin-work/casa-gemini-compat/diagnostics.jsonl`).then(s => s.size).catch(() => 0);
-      key = hash([hash([config.sourceProvider, 'magpie-local', session]), model, ['explicit', session]]);
+      // 新宿主不再向本地桥传会话头；合成正文带唯一编号，允许按对应隐式指纹匹配。
+      const preview = normalize(decodeRequest(b, protocol, new Headers(), 'http://127.0.0.1' + path), config);
+      keys = [hash([hash([config.sourceProvider, 'magpie-local', session]), model, ['explicit', session]]), fingerprint(preview, hash([config.sourceProvider, 'magpie-local', ''])).key];
       const payload = structuredClone(b); if (payload.model) payload.model = `casa/${model}`;
       res = await fetch(new URL(path.replace('/models/', '/models/casa/'), host.origin), { method: 'POST', headers: { ...headers, authorization: `Bearer ${host.key}` }, body: JSON.stringify(payload), signal: AbortSignal.timeout(185000) });
     } else res = await g.handle(new Request('http://127.0.0.1'+path,{method:'POST',headers,body:JSON.stringify(b),signal:AbortSignal.timeout(185000)}));
     const events = [];
     for await (const event of readSSE(res)) events.push(event);
     await Promise.all(observers);
-    const diagnostics = throughMagpie ? await newDiagnostics(offset, key) : logs.slice(diag);
+    const diagnostics = throughMagpie ? await newDiagnostics(offset, keys) : logs.slice(diag);
     const sent = throughMagpie ? diagnostics.filter(e => e.finish_reason).flatMap(e => e.trace.filter(t => t.status !== undefined).map(t => ({ 流式: t.track === 'stream', HTTP状态: t.status }))) : upstream.slice(first);
     return { events, status:res.status, ms:Date.now()-start, upstream:sent, logs:diagnostics };
   }
