@@ -5,6 +5,8 @@
 <h1 align="center">CASA Gemini 工具与缓存兼容</h1>
 
 <p align="center">面向 MagPie 的 CASA Gemini 兼容插件</p>
+
+**0.3.2 保留 Gemini 签名与完成状态：** 修复工具、文本及空文本思考签名在协议转换中丢失的问题，支持客户端丢弃扩展字段后的会话内恢复。点号前言不再提前阻断工具兜底；遇到续传标记或未支持的内容块明确失败，不误报完成。保持默认真流式，详见 [签名修复与续传边界](./docs/Gemini签名与续传边界.md)。包含四协议离线回归及独立真实请求验收脚本。
 <p align="center">
   <a href="https://usemagpie.ai/docs/plugins">MagPie 插件规范</a> ·
   <a href="./docs/架构设计.md">架构设计</a> ·
