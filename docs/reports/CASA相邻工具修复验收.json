@@ -1071,11 +1071,96 @@
       ]
     }
   ],
-  "上游请求总数": 86,
+  "上游请求总数": 88,
   "结论": {
     "恢复": "触发已验证相邻配对或同索引序列时，保持真流式并在同一请求内恢复；参数未改写。",
     "模型失败": "Carbon 首批两组仅答 OK；单独复核通过。Hydrogen 一组未调用工具；不编造工具、不掩盖失败。",
     "缓存": "存在显式缓存命中和估算命中，但相同前缀也有未命中；只确认返回字段，不声称核对上游扣费。",
     "签名": "原生 high 双轮完成，仍未收到签名；离线保留测试通过但不能称线上签名验收。"
+  },
+  "安装后宿主验收": {
+    "版本": "0.3.3",
+    "安装提交": "0dde3e9",
+    "来源": "MagPie 界面从 github:alanbulan/magpie-casa-gemini-compat 更新",
+    "Carbon协议": "gemini 接入本机桥",
+    "配置差异": "只有 modelAPIs.casa/gemini-4-carbon 从 chat 改为 gemini；供应商配置无语义变化",
+    "结果": "通过",
+    "上游请求数": 2,
+    "明细": [
+      {
+        "轮次": 1,
+        "结束原因": "tool_use",
+        "工具": [
+          {
+            "名称": "Write",
+            "参数": {
+              "content": "INSTALLED_033_OK",
+              "file_path": "/tmp/casa-installed-033.txt"
+            },
+            "ID存在": true
+          }
+        ],
+        "用量": {
+          "input_tokens": 398,
+          "output_tokens": 99,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "正文": "准备验证 Write 参数。",
+        "上游轨道": "stream",
+        "请求数": 1,
+        "恢复": [
+          {
+            "action": "restore_casa_tool_encoding",
+            "channel": "casa-cache",
+            "attempt": 0,
+            "request_body_hash": "f0decfd51703646d8dd26e8d5b1a47e0620b1e4690a9e4b76c22adb472133a30",
+            "business_frame_emitted": true,
+            "repairs": [
+              {
+                "kind": "casa_adjacent_pair",
+                "tool_index": 0,
+                "parameter_index": 1,
+                "restored_calls": 1
+              }
+            ]
+          }
+        ],
+        "宿主统计": {
+          "厂商": "casa",
+          "账户名": "gemini",
+          "请求模型": "casa/gemini-4-carbon",
+          "输入": 398,
+          "缓存读取": 0,
+          "输出": 99,
+          "对账": "三层一致"
+        }
+      },
+      {
+        "轮次": 2,
+        "结束原因": "end_turn",
+        "工具": [],
+        "用量": {
+          "input_tokens": 294,
+          "output_tokens": 71,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "正文": "INSTALLED_033_OK",
+        "上游轨道": "stream",
+        "请求数": 1,
+        "恢复": [],
+        "宿主统计": {
+          "厂商": "casa",
+          "账户名": "gemini",
+          "请求模型": "casa/gemini-4-carbon",
+          "输入": 294,
+          "缓存读取": 0,
+          "输出": 71,
+          "对账": "三层一致"
+        }
+      }
+    ],
+    "桌面说明": "用户正在原 Claude Desktop 会话继续工作；未打断或发送新提示。以下是安装后实际 MagPie 协议验收。"
   }
 }
