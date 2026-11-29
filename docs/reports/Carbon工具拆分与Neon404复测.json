@@ -1,7 +1,6 @@
 {
   "日期": "2026-11-29",
   "宿主版本": "0.1.5063",
-  "插件运行版本": "0.2.6",
   "故障时Carbon与Neon协议": "chat，绕过已启用的同步桥",
   "修复": "仅将 CASA Carbon 的模型 API 改为 gemini，经已安装插件访问 CASA Chat 同步接口",
   "原站Carbon流式": {
@@ -285,5 +284,115 @@
   "离线测试": {
     "Node全部": 133,
     "Bun重点": 44
+  },
+  "初次工具验收插件版本": "0.2.6",
+  "当前安装版本": "0.2.7",
+  "安装后复核": {
+    "插件版本": "0.2.7",
+    "安装来源": "GitHub",
+    "发布提交": "bd8e5deb373187abcf78b8f49d4d1a2299d1283e",
+    "更新操作": "用户完成更新后核对",
+    "发布运行文件一致": true,
+    "桥健康": true,
+    "路由状态": {
+      "time": "2026-11-29T04:45:06.811Z",
+      "status": "unbound",
+      "models": [
+        {
+          "model": "casa/gemini-4-carbon",
+          "api": "gemini",
+          "status": "ready",
+          "reason": "bridge_configured"
+        },
+        {
+          "model": "casa/gemini-4-hydrogen",
+          "api": "gemini",
+          "status": "ready",
+          "reason": "bridge_configured"
+        },
+        {
+          "model": "casa/gemini-4-neon",
+          "api": "chat",
+          "status": "unbound",
+          "reason": "api_bypasses_bridge"
+        }
+      ]
+    },
+    "工具验收": {
+      "时间": "2026-11-29T04:46:04.011Z",
+      "插件版本": "0.2.7",
+      "路径": "本机 MagPie 原 CASA 路由",
+      "候选轨道": null,
+      "请求档位": "high",
+      "模型": "gemini-4-carbon",
+      "工具总数": 35,
+      "规范化通过": 35,
+      "草案分布": {
+        "https://json-schema.org/draft/2020-12/schema": 14,
+        "http://json-schema.org/draft-07/schema#": 20,
+        "未声明（draft-07）": 1
+      },
+      "说明": "复用工具定义，使用合成短正文与合成工具结果，不执行工具、不发送原对话或图片。",
+      "明细": [
+        {
+          "模式": "SSE",
+          "结果": "通过",
+          "工具名": "Read",
+          "参数": {
+            "file_path": "/tmp/magpie-schema-audit.txt"
+          },
+          "工具回传": "SCHEMA_TOOL_OK",
+          "首轮用量": {
+            "input_tokens": 795,
+            "output_tokens": 18,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          },
+          "续轮用量": {
+            "input_tokens": 233,
+            "output_tokens": 5,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0
+          },
+          "毫秒": 8524
+        }
+      ]
+    },
+    "运行诊断": [
+      {
+        "time": "2026-11-29T04:46:09.095Z",
+        "protocol": "gemini",
+        "model": "gemini-4-carbon",
+        "upstream_model": "gemini-4-carbon",
+        "track": "sync",
+        "upstream_reasoning_effort": "high",
+        "finish_reason": "tool_calls",
+        "raw_prompt_tokens": 795,
+        "cached_tokens": 0,
+        "reported_cached_tokens": null,
+        "cache_evidence": "unknown",
+        "total_input_tokens": 795,
+        "output_tokens": 18,
+        "cache_status": "COLD_START"
+      },
+      {
+        "time": "2026-11-29T04:46:12.530Z",
+        "protocol": "gemini",
+        "model": "gemini-4-carbon",
+        "upstream_model": "gemini-4-carbon",
+        "track": "sync",
+        "upstream_reasoning_effort": "high",
+        "finish_reason": "stop",
+        "raw_prompt_tokens": 233,
+        "cached_tokens": 0,
+        "reported_cached_tokens": null,
+        "cache_evidence": "unknown",
+        "total_input_tokens": 233,
+        "output_tokens": 5,
+        "cache_status": "COLD_START"
+      }
+    ],
+    "提醒弹窗可见性": "未单独验收",
+    "限制": "短请求未确认缓存命中；Neon 上游 404 未解决。"
   }
 }
