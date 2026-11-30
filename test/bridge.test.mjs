@@ -11,6 +11,8 @@ import { makeCredentialResolver } from '../lib/config.mjs';
 import plugin from '../plugin.mjs';
 import { onRequest } from '../gateway.mjs';
 import { PLUGIN_VERSION } from '../lib/package-info.mjs';
+import { PLUGIN_SPEC } from '../lib/endpoint-lease.mjs';
+import { runtime } from '../lib/runtime.mjs';
 
 test('原厂商桥只监听回环、只接受启用的 Gemini 账户，并传递选中账户', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'casa-bridge-')); t.after(() => rm(dir, { recursive: true, force: true }));
@@ -20,6 +22,7 @@ test('原厂商桥只监听回环、只接受启用的 Gemini 账户，并传递
   data.providers[0].models = ['gemini-test']; data.providers[0].gemini = `http://127.0.0.1:${port}/v1beta`;
   await writeFile(join(dir, 'providers.json'), JSON.stringify(data));
   await writeFile(join(dir, 'settings.json'), JSON.stringify({ modelAPIs: { 'casa/gemini-test': 'gemini' } }));
+  await writeFile(join(dir, 'plugins.json'), JSON.stringify({ plugins: [{ spec: PLUGIN_SPEC, options: { nativeBridge: true, bridgePort: port } }] }));
   const g = await gateway(async () => Response.json(completion(undefined, false)));
   let context; const handle = g.handle.bind(g); g.handle = (req, c) => { context = c; return handle(req, c); };
   const server = await startBridge({ gateway: g, configDir: dir, port }); t.after(() => new Promise(resolve => { server.closeAllConnections(); server.close(resolve); }));
@@ -38,6 +41,8 @@ test('原厂商桥只监听回环、只接受启用的 Gemini 账户，并传递
   const title = { model: 'casa/gemini-test', input: '请总结一个标题', max_output_tokens: 256, text: { format: { type: 'json_schema', schema: { type: 'object', properties: { title: { type: 'string' } } } } } };
   const snapshot = JSON.stringify(title);
   const outcomes = [], hookContext = { options: { nativeBridge: true, bridgePort: port, magpieConfigDir: dir, runtimeDir: join(dir, 'runtime') }, report: code => outcomes.push(code) };
+  const value = await runtime(hookContext.options); t.after(() => value.lease?.close());
+  assert.equal(value.lease.status, 'standby');
   assert.equal(await onRequest(title, hookContext), undefined); assert.equal(outcomes.at(-1), 'ready');
   await writeFile(join(dir, 'settings.json'), JSON.stringify({ modelAPIs: { 'casa/gemini-test': 'chat' } }));
   assert.equal(await onRequest(title, hookContext), undefined); assert.equal(outcomes.at(-1), 'unbound');

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { EventEmitter, once } from 'node:events';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
+import { createServer as createHttpServer } from 'node:http';
+import { writeFileSync } from 'node:fs';
 import { mkdtemp, mkdir, writeFile, readFile, rm, rename, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -28,7 +30,21 @@ async function fixture(t, gemini = direct) {
   const start = (options = {}, watchChanges = false) => {
     const lease = make(options).start({ lifecycle, watchChanges }); t.after(() => lease.close()); return lease;
   };
-  return { configDir, xdg, providers, plugins, settings, put, get, lifecycle, make, start };
+  const observe = (options = {}) => {
+    const lease = make(options).start({ lifecycle, watchChanges: false, bind: false }); t.after(() => lease.close()); return lease;
+  };
+  return { configDir, xdg, providers, plugins, settings, put, get, lifecycle, make, start, observe };
+}
+
+async function expectEndpoint(f, expected, timeout = 2000) {
+  const deadline = Date.now() + timeout;
+  let actual;
+  do {
+    actual = (await f.get('providers.json')).providers[0].gemini;
+    if (actual === expected) break;
+    await new Promise(resolve => setTimeout(resolve, 10));
+  } while (Date.now() < deadline);
+  assert.equal(actual, expected);
 }
 
 test('接管前持久保存真实原地址，状态不含凭据；只更改一个端点字段', async t => {
@@ -63,7 +79,7 @@ test('原生目录监听能识别前端的原子替换；停用期间不自动�
   const f = await fixture(t); f.start({}, true);
   f.plugins.plugins[0].off = true;
   await f.put('plugins.new', f.plugins); await rename(join(f.configDir, 'plugins.new'), join(f.configDir, 'plugins.json'));
-  await t.waitFor(async () => (await f.get('providers.json')).providers[0].gemini === direct, { interval: 10, timeout: 2000 });
+  await expectEndpoint(f, direct);
   assert.equal((await f.get('plugins.json')).plugins[0].off, true);
 });
 
@@ -201,4 +217,179 @@ test('实际 runtime 取得桥端口后接管地址，停用后恢复；不启�
   f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
   assert.equal(value.lease.restoreIfInactive(), true);
   assert.deepEqual(await f.get('providers.json'), f.providers);
+});
+
+test('升级时仍复用旧版桥，尚未发新请求就停用，也必须恢复已保存的原址', async t => {
+  const f = await fixture(t);
+  // 模拟仍在排空的 0.3.3 宿主；新版暂时无法取得监听端口。
+  const old = createHttpServer((_req, res) => {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ plugin: 'magpie-casa-gemini-compat', version: '0.2.0', packageVersion: '0.3.3' }));
+  });
+  await new Promise(resolve => old.listen(0, '127.0.0.1', resolve));
+  t.after(async () => { old.closeAllConnections(); await new Promise(resolve => old.close(resolve)); });
+  const port = old.address().port, endpoint = `http://127.0.0.1:${port}/v1beta`;
+  const providers = structuredClone(f.providers); providers.providers[0].gemini = endpoint;
+  await f.put('providers.json', providers);
+  f.plugins.plugins[0].options.bridgePort = port; await f.put('plugins.json', f.plugins);
+  await mkdir(join(f.configDir, 'runtime'));
+  const saved = { version: 1, spec: PLUGIN_SPEC, sourceId: 'casa', owner: 'migration-prepared-0.3.4', originalEndpoint: direct, bridgeEndpoint: endpoint };
+  await f.put('runtime/native-endpoint.json', saved);
+  const value = await runtime({ nativeBridge: true, bridgePort: port, magpieConfigDir: f.configDir, runtimeDir: join(f.configDir, 'runtime') });
+  t.after(() => value.lease?.close());
+  assert.equal(value.server, null);
+  assert.deepEqual(await f.get('runtime/native-endpoint.json'), saved);
+  f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
+  await expectEndpoint(f, direct);
+  assert.equal(value.lease.status, 'restored');
+  assert.deepEqual(await f.get('plugins.json'), f.plugins);
+});
+
+test('备用观察器不抢写持有者，停用时只读取磁盘最新原址', async t => {
+  const f = await fixture(t), owner = f.start(); owner.close();
+  const before = await readFile(join(f.configDir, 'runtime/native-endpoint.json'), 'utf8');
+  const observer = f.observe();
+  assert.equal(observer.status, 'standby');
+  assert.equal(await readFile(observer.stateFile, 'utf8'), before);
+  f.lifecycle.emit('exit');
+  assert.equal((await f.get('providers.json')).providers[0].gemini, bridge);
+  const latest = { ...JSON.parse(before), owner: 'next-host', originalEndpoint: 'https://new.invalid/v1beta' };
+  await f.put('runtime/native-endpoint.json', latest);
+  f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
+  assert.equal(owner.restoreIfInactive(), false);
+  assert.equal(observer.restoreIfInactive(), true);
+  assert.equal((await f.get('providers.json')).providers[0].gemini, latest.originalEndpoint);
+  assert.deepEqual(await f.get('runtime/native-endpoint.json'), latest);
+  assert.deepEqual(await f.get('plugins.json'), f.plugins);
+  assert.equal(await readFile(join(f.configDir, 'settings.json'), 'utf8'), f.settings);
+});
+
+test('备用观察器写回前发现状态换代，不覆盖新宿主', async t => {
+  const f = await fixture(t); f.start().close(); const observer = f.observe();
+  const latest = { ...await f.get('runtime/native-endpoint.json'), owner: 'new-owner', originalEndpoint: 'https://new.invalid/v1beta' };
+  f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
+  const entry = observer.entry.bind(observer); let reads = 0;
+  t.mock.method(observer, 'entry', () => {
+    if (++reads === 2) writeFileSync(observer.stateFile, JSON.stringify(latest));
+    return entry();
+  });
+  assert.equal(observer.restoreIfInactive(), false);
+  assert.equal((await f.get('providers.json')).providers[0].gemini, bridge);
+  assert.deepEqual(await f.get('runtime/native-endpoint.json'), latest);
+});
+
+test('备用观察器写回前发现插件已重新启用，不恢复活动桥', async t => {
+  const f = await fixture(t); f.start().close(); const observer = f.observe();
+  f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
+  const entry = observer.entry.bind(observer); let reads = 0;
+  t.mock.method(observer, 'entry', () => {
+    if (++reads === 2) {
+      delete f.plugins.plugins[0].off;
+      writeFileSync(join(f.configDir, 'plugins.json'), JSON.stringify(f.plugins));
+    }
+    return entry();
+  });
+  assert.equal(observer.restoreIfInactive(), false);
+  assert.equal((await f.get('providers.json')).providers[0].gemini, bridge);
+});
+
+test('备用观察器不覆盖用户手改端点或其他字段', async t => {
+  const f = await fixture(t); f.start().close(); const observer = f.observe();
+  const changed = await f.get('providers.json'); changed.providers[0].gemini = 'https://manual.invalid/v1beta'; changed.extension.extra = true;
+  await f.put('providers.json', changed); f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
+  assert.equal(observer.restoreIfInactive(), false);
+  assert.deepEqual(await f.get('providers.json'), changed);
+});
+
+test('恢复最后复核期间供应商配置变化时，中止写入并保留用户端点', async t => {
+  const f = await fixture(t); f.start().close(); const observer = f.observe();
+  f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
+  const changed = await f.get('providers.json'); changed.providers[0].gemini = 'https://manual.invalid/v1beta';
+  const entry = observer.entry.bind(observer); let reads = 0;
+  t.mock.method(observer, 'entry', () => {
+    if (++reads === 2) writeFileSync(join(f.configDir, 'providers.json'), JSON.stringify(changed));
+    return entry();
+  });
+  assert.throws(() => observer.restoreIfInactive(), /并发变更/);
+  assert.deepEqual(await f.get('providers.json'), changed);
+});
+
+for (const change of [{ sourceId: 'other' }, { bridgeEndpoint: 'http://127.0.0.1:41328/v1beta' }, { owner: '' }, { originalEndpoint: 'http://localhost/v1beta' }]) test(`备用恢复拒绝不匹配的状态：${Object.keys(change)[0]}`, async t => {
+  const f = await fixture(t); f.start().close();
+  const saved = { ...await f.get('runtime/native-endpoint.json'), ...change };
+  await f.put('runtime/native-endpoint.json', saved); const observer = f.observe();
+  f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
+  assert.equal(observer.restoreIfInactive(), false);
+  assert.equal((await f.get('providers.json')).providers[0].gemini, bridge);
+  assert.deepEqual(await f.get('runtime/native-endpoint.json'), saved);
+});
+
+test('旧版桥没有状态时，备用观察器仅从显式原址建立首份记录', async t => {
+  const f = await fixture(t, bridge), observer = f.observe({ originalGeminiEndpoint: direct });
+  const saved = await f.get('runtime/native-endpoint.json');
+  assert.equal(saved.originalEndpoint, direct);
+  assert.equal((await stat(observer.stateFile)).mode & 0o777, 0o600);
+  assert.equal((await f.get('providers.json')).providers[0].gemini, bridge);
+  f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins); f.lifecycle.emit('exit');
+  const expected = structuredClone(f.providers); expected.providers[0].gemini = direct;
+  assert.deepEqual(await f.get('providers.json'), expected);
+});
+
+test('备用观察器不从 Chat 猜原址，也不覆盖损坏的迁移记录', async t => {
+  const f = await fixture(t, bridge), observer = f.observe();
+  assert.equal(observer.saved(), null);
+  await mkdir(join(f.configDir, 'runtime'), { recursive: true });
+  await writeFile(join(f.configDir, 'runtime/native-endpoint.json'), '{unfinished');
+  const explicit = f.observe({ originalGeminiEndpoint: direct });
+  f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
+  assert.equal(explicit.restoreIfInactive(), false);
+  assert.equal(await readFile(explicit.stateFile, 'utf8'), '{unfinished');
+  assert.equal((await f.get('providers.json')).providers[0].gemini, bridge);
+});
+
+test('初始化已晚于停用时，恢复已保存原址且不重新接回桥', async t => {
+  const f = await fixture(t); f.start().close();
+  f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
+  const late = f.start();
+  assert.equal(late.status, 'restored');
+  assert.deepEqual(await f.get('providers.json'), f.providers);
+  assert.equal(f.lifecycle.listenerCount('exit'), 0);
+});
+
+test('备用观察器真实子进程关闭 stdin，不依赖自身持有桥端口也可恢复', async t => {
+  const f = await fixture(t); f.start().close();
+  const script = join(f.configDir, 'standby.mjs');
+  await writeFile(script, `import {EndpointLease} from ${JSON.stringify(new URL('../lib/endpoint-lease.mjs', import.meta.url).href)};\nimport {createInterface} from 'node:readline';\nnew EndpointLease({configDir:process.argv[2],logDir:process.argv[2]+'/runtime'}).start({watchChanges:false,bind:false});\ncreateInterface({input:process.stdin}).on('close',()=>process.exit(0));\nconsole.log('ready');\n`);
+  const child = spawn(process.execPath, [script, f.configDir], { stdio: ['pipe', 'pipe', 'pipe'] });
+  t.after(() => child.kill());
+  await once(child.stdout, 'data');
+  const exited = once(child, 'exit');
+  f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins); child.stdin.end();
+  assert.equal((await exited)[0], 0);
+  assert.deepEqual(await f.get('providers.json'), f.providers);
+});
+
+test('旧桥退出后实际 runtime 复用同一观察器接管端口，不重复注册退出清理', async t => {
+  const f = await fixture(t), old = createHttpServer((_req, res) => {
+    res.end(JSON.stringify({ plugin: 'magpie-casa-gemini-compat', version: '0.2.0', packageVersion: '0.3.3' }));
+  });
+  await new Promise(resolve => old.listen(0, '127.0.0.1', resolve));
+  t.after(() => { old.closeAllConnections(); old.close(); });
+  const port = old.address().port, endpoint = `http://127.0.0.1:${port}/v1beta`;
+  const providers = structuredClone(f.providers); providers.providers[0].gemini = endpoint; await f.put('providers.json', providers);
+  f.plugins.plugins[0].options.bridgePort = port; await f.put('plugins.json', f.plugins);
+  await mkdir(join(f.configDir, 'runtime'));
+  await f.put('runtime/native-endpoint.json', { version: 1, spec: PLUGIN_SPEC, sourceId: 'casa', owner: 'old-host', originalEndpoint: direct, bridgeEndpoint: endpoint });
+  const options = { nativeBridge: true, bridgePort: port, magpieConfigDir: f.configDir, runtimeDir: join(f.configDir, 'runtime') };
+  const value = await runtime(options), observer = value.lease, listeners = process.listenerCount('exit');
+  t.after(() => { value.lease?.close(); value.server?.closeAllConnections(); value.server?.close(); });
+  assert.equal(observer.status, 'standby'); assert.equal(value.server, null);
+  old.closeAllConnections(); await new Promise(resolve => old.close(resolve));
+  const active = await runtime(options);
+  assert.equal(active.lease, observer); assert.ok(active.server); assert.equal(observer.status, 'managed');
+  assert.equal(process.listenerCount('exit'), listeners);
+  assert.equal((await f.get('runtime/native-endpoint.json')).owner, observer.owner);
+  f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
+  await expectEndpoint(f, direct);
+  assert.equal(await readFile(join(f.configDir, 'settings.json'), 'utf8'), f.settings);
 });
