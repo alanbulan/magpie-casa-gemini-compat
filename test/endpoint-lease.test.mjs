@@ -215,7 +215,10 @@ test('实际 runtime 取得桥端口后接管地址，停用后恢复；不启�
   assert.equal((await f.get('providers.json')).providers[0].gemini, `http://127.0.0.1:${port}/v1beta`);
   const health = await (await fetch(`http://127.0.0.1:${port}/health`)).json(); assert.equal(health.plugin, 'magpie-casa-gemini-compat');
   f.plugins.plugins[0].off = true; await f.put('plugins.json', f.plugins);
-  assert.equal(value.lease.restoreIfInactive(), true);
+  // 目录监听可先于配置写入的 Promise 完成恢复；验证最终状态，再检查重复清理幂等。
+  await expectEndpoint(f, direct);
+  assert.equal(value.lease.status, 'restored');
+  assert.equal(value.lease.restoreIfInactive(), false);
   assert.deepEqual(await f.get('providers.json'), f.providers);
 });
 
