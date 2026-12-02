@@ -69,6 +69,7 @@
       "zh": "仅适配 CASA Gemini：保留原供应商统计，修复工具流、推理混入正文和用量字段，提供四协议与前缀缓存诊断。"
     },
     "maxConcurrency": 4,
+    "middleware": "./route.middleware.js",
     "hooks": "./gateway.mjs"
   },
   "license": "MIT"
