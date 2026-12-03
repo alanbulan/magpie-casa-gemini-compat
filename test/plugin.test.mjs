@@ -51,7 +51,7 @@ test('模型列表仅声明 Gemini，四协议 npm 与 API id 一致，并保留
   const snapshot = structuredClone(prior); await hooks.config(prior); assert.deepEqual(prior, snapshot);
 });
 for (const protocol of ['responses', 'chat', 'anthropic', 'gemini']) test(`${protocol} 中间件只路由 CASA Gemini，并恢复回包模型名`, () => {
-  const ctx = { protocol, state: {} }, body = { model: 'casa/gemini-test', nested: { untouched: true } };
+  const ctx = { protocol, state: {}, options: { legacyProvider: true } }, body = { model: 'casa/gemini-test', nested: { untouched: true } };
   assert.equal(onRequest(body, ctx).model, `casa-gemini-compat/gemini-test__${protocol}`);
   assert.deepEqual(body.nested, { untouched: true });
   assert.equal(onEvent({ response: { model: '内部模型' } }, ctx).response.model, 'casa/gemini-test');
@@ -59,6 +59,13 @@ for (const protocol of ['responses', 'chat', 'anthropic', 'gemini']) test(`${pro
   assert.equal(onEvent({ modelVersion: '内部模型' }, ctx).modelVersion, 'casa/gemini-test');
   assert.equal(onResponse({ model: '内部模型' }, ctx).model, 'casa/gemini-test');
   assert.equal(onResponse({ modelVersion: '内部模型' }, ctx).modelVersion, 'casa/gemini-test');
+});
+test('关闭 legacy provider 时只修复回包，不改写上游路由', () => {
+  const body = { model: 'casa/gemini-test' }, ctx = { protocol: 'responses', state: {}, options: { legacyProvider: false } };
+  assert.equal(onRequest(body, ctx), undefined);
+  assert.equal(body.model, 'casa/gemini-test');
+  assert.equal(ctx.state.originalModel, 'casa/gemini-test');
+  assert.equal(ctx.state.toolCompat, true);
 });
 test('其他供应商、GPT、Claude 和未知协议保持逐字节不变', () => {
   for (const model of ['casa/gpt-test', 'casa/claude-test', 'google/gemini-test', 'auto/gemini-test', 'gemini-test']) {
@@ -70,14 +77,14 @@ test('其他供应商、GPT、Claude 和未知协议保持逐字节不变', () =
   assert.equal(body.model, 'casa/gemini-test');
 });
 test('供应商别名通过真正的插件 options 传入，无需未声明的 package 字段', () => {
-  const ctx = { protocol: 'chat', state: {}, options: { sourceProvider: '我的CASA', providerId: '我的插件' } };
+  const ctx = { protocol: 'chat', state: {}, options: { sourceProvider: '我的CASA', providerId: '我的插件', legacyProvider: true } };
   assert.equal(onRequest({ model: '我的CASA/gemini-test' }, ctx).model, '我的插件/gemini-test__chat');
 });
 test('中间件不导入 Node、依赖包或网络 API，可独立交给 moejs 执行', async () => {
   const code = await readFile(new URL('../route.middleware.js', import.meta.url), 'utf8');
   assert.equal(/\b(?:import|require|fetch|setTimeout|setInterval|process|Buffer)\b/.test(code), false);
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-  assert.equal(pkg.main, './plugin.mjs'); assert.equal(pkg.magpie.middleware, undefined); assert.equal(pkg.magpie.hooks, './gateway.mjs');
+  assert.equal(pkg.main, './plugin.mjs'); assert.equal(pkg.magpie.middleware, './route.middleware.js'); assert.equal(pkg.magpie.hooks, './gateway.mjs');
   assert.equal(pkg.magpie.options, undefined);
   assert.ok(Buffer.byteLength(pkg.magpie.name) <= 80); assert.ok(Buffer.byteLength(pkg.magpie.summary.zh) <= 300);
   assert.ok((await readFile(new URL('../assets/casa-logo.jpg', import.meta.url))).byteLength < 1_000_000);
